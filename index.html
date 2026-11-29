@@ -86,10 +86,32 @@
       <div class="project-number">01</div><div class="project-content">
         <div class="project-labels"><span>MCP Security</span><span>Financial research</span><span>Live</span></div>
         <h3>CreditDelta MCP Guardian</h3>
-        <p class="project-summary">A secure financial-research application that compares public-company data from SEC filings, generates Gemini reports grounded in verified facts, and controls sensitive AI tool actions through deterministic security policies.</p>
-        <ul><li>Retrieves revenue, cash, debt, net income, and operating cash flow from SEC XBRL data with filing accession evidence.</li><li>Validates comparable reporting periods and removes duplicate amendments while keeping all financial calculations in Python.</li><li>Uses default-deny policies, path validation, sensitive-data detection, single-use human approvals, and redacted SQLite audit logs.</li></ul>
-        <div class="project-proof"><span><strong>20</strong> automated tests passing</span><span><strong>14/14</strong> expected benchmark decisions</span></div>
-        <p class="tech-line">Python · MCP · SEC XBRL · Gemini · Streamlit · SQLite · Pytest · Docker </p>
+        <p class="project-summary">
+          AI-assisted financial research with verifiable sources and controlled tool access.
+          Ask “How did Apple’s annual revenue change?” to see side-by-side reporting periods,
+          the percentage change, and links to the original SEC filings. You can save or
+          download the report.
+        </p>
+
+        <ul>
+          <li>
+            MCP exposes the research tools. Python retrieves SEC figures and calculates
+            changes; Gemini or Groq interprets the question and drafts the report.
+          </li>
+          <li>
+            The Guardian applies deterministic rules, requires human approval for sensitive
+            actions, and records decisions in a redacted audit log.
+          </li>
+        </ul>
+
+        <div class="project-proof">
+          <span><strong>30/30</strong> financial comparisons validated</span>
+          <span><strong>1.00 macro-F1</strong> across 90 synthetic policy cases</span>
+        </div>
+
+        <p class="tech-line">
+          Python · MCP · Gemini · Groq · Streamlit · SEC EDGAR · Go (optional local lookup)
+        </p>
         <div class="project-links"><a class="pill orange" href="https://creditdelta-mcp-guardian.streamlit.app/" target="_blank" rel="noreferrer">Live demo ↗</a><a class="pill" href="https://github.com/nikshitharapolu/creditdelta-mcp-guardian" target="_blank" rel="noreferrer">View source ↗</a></div>
       </div>
     </article>
