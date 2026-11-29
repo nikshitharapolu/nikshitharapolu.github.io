@@ -3117,3 +3117,26 @@ footer {
     font-size: 7.5px;
   }
 }
+/* CreditDelta only */
+.project-card.creditdelta-card .project-content > ul {
+  align-self: start;
+  padding: 16px 18px 16px 34px;
+  line-height: 1.55;
+}
+
+.project-card.creditdelta-card .project-content > ul strong {
+  color: var(--white, #f8fbff);
+}
+
+.project-card.creditdelta-card .project-number {
+  align-self: start;
+  height: auto;
+  min-height: 60px;
+}
+
+/* A slightly smaller title on desktop, without shrinking it on mobile */
+@media (min-width: 901px) {
+  .project-card.creditdelta-card h3 {
+    font-size: clamp(32px, 3.2vw, 46px);
+  }
+}
