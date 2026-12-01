@@ -3134,27 +3134,37 @@ footer {
   min-height: 60px;
 }
 
-/* A slightly smaller title on desktop, without shrinking it on mobile */
+/* CreditDelta: slightly smaller title on desktop */
 @media (min-width: 901px) {
   .project-card.creditdelta-card h3 {
     font-size: clamp(32px, 3.2vw, 46px);
   }
 }
+
+/* Experience: summary below the job title and company */
+#experience .experience-summary {
+  max-width: 42ch;
+  margin: 18px 0 0;
+  color: #b9c9d9;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* Experience: keep the role and achievements side by side on desktop */
 @media (min-width: 1101px) {
   #experience .experience-record {
-    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.4fr);
     gap: 20px 24px;
     align-items: start;
   }
 
   #experience .experience-record .record-copy {
-    grid-column: 2;
-    grid-row: 2;
-    max-width: 80ch;
+    grid-column: 3;
+    grid-row: 1;
+    min-width: 0;
   }
 
   #experience .experience-record h3 {
     font-size: clamp(28px, 2.6vw, 40px);
   }
 }
-
