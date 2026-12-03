@@ -87,23 +87,34 @@
       <div class="project-number">01</div><div class="project-content">
         <div class="project-labels"><span>MCP Security</span><span>Financial research</span><span>Live</span></div>
         <h3>CreditDelta MCP Guardian</h3>
-        <p class="project-summary">
-          Ask how a public company’s financials changed. CreditDelta compares
-          reporting periods, cites the original SEC filings, and turns the
-          results into a downloadable report.
-        </p>
+        <p>
+        Compare a public company’s financials across reporting periods, trace
+        the figures to original SEC filings, and download a report in the live
+        Streamlit app. A separate terminal chat lets you run comparisons in
+        plain English.
+      </p>
 
-        <ul>
-          <li>
-            <strong>How it works:</strong> Python fetches SEC data and calculates
-            changes. Gemini or Groq turns the verified figures into a report.
-          </li>
-          <li>
-            <strong>What keeps it safe:</strong> The MCP gateway enforces rules,
-            requires human approval for sensitive actions, and keeps a redacted
-            audit log.
-          </li>
-        </ul>
+      <ul>
+        <li>
+          <strong>Verified figures:</strong> Python retrieves SEC data and
+          calculates the changes. Gemini or Groq drafts reports from those
+          figures without doing the calculations.
+        </li>
+        <li>
+          <strong>Guarded tool access:</strong> The MCP gateway checks requests
+          before they run, requires human approval for sensitive actions, and
+          records decisions in a redacted audit log.
+        </li>
+        <li>
+          <strong>Standalone Mastra CLI:</strong> A Node.js chat uses the same
+          Python research tools over MCP to look up companies and compare
+          filings. When Gemini hit a quota limit, the built-in demo still
+          returned the same
+          <strong>1.59% decrease in Apple’s quarterly revenue</strong>
+          with both SEC filing IDs. Guided prompts let users run custom
+          comparisons without AI.
+        </li>
+      </ul>
 
         <div class="project-proof">
           <span><strong>30/30</strong> financial comparisons validated</span>
@@ -111,7 +122,7 @@
         </div>
 
         <p class="tech-line">
-          Python · MCP · Gemini · Groq · Streamlit · SEC EDGAR
+          Python · MCP · Mastra · Node.js · Gemini · Groq · Streamlit · SEC EDGAR
         </p>
         <div class="project-links"><a class="pill orange" href="https://creditdelta-mcp-guardian.streamlit.app/" target="_blank" rel="noreferrer">Live demo ↗</a><a class="pill" href="https://github.com/nikshitharapolu/creditdelta-mcp-guardian" target="_blank" rel="noreferrer">View source ↗</a></div>
       </div>
