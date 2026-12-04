@@ -128,21 +128,78 @@
       </div>
     </article>
     <article class="project-card featured reveal" data-mark="IR">
-      <div class="project-number">02</div><div class="project-content">
-        <div class="project-labels"><span>Information retrieval</span><span>Secure RAG</span><span>Live</span></div><h3>Hybrid Search &amp; Secure RAG Platform</h3>
-        <p class="project-summary">Find scientific papers across subjects, inspect abstracts, and follow sources with guided evidence checks.</p>
+      <div class="project-number">02</div>
+
+      <div class="project-content">
+        <div class="project-labels">
+          <span>Information retrieval</span>
+          <span>Secure RAG</span>
+          <span>Live</span>
+        </div>
+
+        <h3>Hybrid Search &amp; Secure RAG Platform</h3>
+
+        <p class="project-summary">
+          Search OpenAlex with a research question or claim to find relevant
+          scientific papers across subjects. Inspect abstracts, follow links
+          to the original papers, and copy references.
+        </p>
+
         <ul>
-          <li>Combined BM25 and MiniLM to reach 83.7% Recall@10 and improve NDCG@10 by 9.7% over BM25 on 300 held-out SciFact queries.</li>
-          <li>Published a React/TypeScript interface with OpenAlex discovery, subject filters, hybrid reranking of up to 40 candidates, publication references, and LangGraph-guided relevance checks.</li>
-          <li>Deployed FastAPI on AWS ECS Fargate using Terraform, S3, scoped IAM, and CloudWatch monitoring; added LangSmith development evaluations. AWS compute runs on demand; the public app uses Streamlit.</li>
+          <li>
+            <strong>Hybrid ranking:</strong> Combined BM25 keyword matching
+            with MiniLM semantic similarity. On SciFact (5,183 documents and
+            300 held-out queries), tuned hybrid ranking raised Recall@10 from
+            77.6% to 83.7% and improved NDCG@10 by 9.7% over BM25 alone.
+          </li>
+          <li>
+            <strong>Evidence checks:</strong> Built a LangGraph workflow that
+            checks relevance, rewrites the query at most once, and presents a
+            cited abstract or abstains if evidence is insufficient. Used
+            LangSmith tracing and an 18-question evaluation to review retrieval
+            decisions, citations, and abstentions.
+          </li>
+          <li>
+            <strong>PySpark ingestion:</strong> Processed 20,000 documents
+            locally, removed 22 exact duplicates, and exported 19,978 records
+            to Parquet. Built and searched a fresh index in 76.4 seconds. The
+            public app still searches across OpenAlex and can reuse precomputed
+            embeddings for matching papers.
+          </li>
+          <li>
+            <strong>Interface and deployment:</strong> Built a React/TypeScript
+            interface with subject filters, adjustable ranking weights, and
+            expandable abstracts. Containerized the app with Docker and
+            demonstrated a FastAPI deployment on AWS ECS Fargate using
+            Terraform, S3 index storage, and CloudWatch logs and an alarm.
+            The public demo runs on Streamlit.
+          </li>
         </ul>
+
         <div class="project-proof">
           <span><strong>83.7%</strong> SciFact Recall@10</span>
-          <span><strong>OpenAlex</strong> cross-subject paper discovery</span>
+          <span><strong>20,000</strong> documents processed locally with PySpark</span>
         </div>
-        <p class="tech-line">Python · TypeScript · React · FastAPI · LangGraph · LangSmith · OpenAlex · AWS ECS · Terraform · CloudWatch</p>
 
-        <div class="project-links"><a class="pill orange" href="https://semantic-search-engine-nr.streamlit.app/" target="_blank" rel="noreferrer">Search demo ↗</a><a class="pill" href="https://github.com/nikshitharapolu/semantic-search-engine" target="_blank" rel="noreferrer">View source ↗</a></div>
+        <p class="tech-line">
+          Python · PySpark · Parquet · BM25 · MiniLM · OpenAlex · LangGraph ·
+          LangSmith · React · TypeScript · FastAPI · Docker · AWS ECS · Terraform
+        </p>
+
+        <div class="project-links">
+          <a
+            class="pill orange"
+            href="https://semantic-search-engine-nr.streamlit.app/"
+            target="_blank"
+            rel="noreferrer"
+          >Search demo ↗</a>
+          <a
+            class="pill"
+            href="https://github.com/nikshitharapolu/semantic-search-engine"
+            target="_blank"
+            rel="noreferrer"
+          >View source ↗</a>
+        </div>
       </div>
     </article>
     <article class="project-card reveal" data-mark="FF">
