@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23131b2a'/%3E%3Cpath d='M8 23V9h3l10 9V9h3v14h-3L11 14v9z' fill='%23ff5c35'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=4"></head>
+<link rel="stylesheet" href="./styles.css?v=5"></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="wordmark" href="#top"><span>NR</span> Nikshitha Rapolu</a>
@@ -190,8 +190,11 @@
     <article class="project-card reveal" data-mark="FF">
       <div class="project-number">03</div><div class="project-content">
         <div class="project-labels"><span>Personalized AI</span><span>Recommendation System</span></div><h3>FocusFeed</h3>
-        <p class="project-summary">Turns a one-time Instagram activity export into a personalized news briefing. FocusFeed builds a semantic interest profile from the export and learns from feedback on future stories.</p>
-        <ul><li>Ranks content from GDELT, Google News, and Hacker News using semantic similarity, TF-IDF, recency, popularity, and feedback.</li><li>Applies semantic deduplication and source/topic diversity constraints to avoid repetitive feeds.</li><li>Generates cited summaries from extracted article text using Qwen3 through Ollama.</li><li>Queues manual and scheduled refreshes with Redis and RQ, shows progress per account, and records processing time and near-duplicate removal.</li></ul>
+        <p class="project-summary">Turns an Instagram activity export into a personalized news briefing that adapts to reader feedback.</p>
+        <ul>
+          <li>Ranks and deduplicates articles across three news sources, then generates cited summaries with Qwen3.</li>
+          <li>Runs scheduled and on-demand refreshes with Redis and RQ.</li>
+        </ul>
         <p class="tech-line">Python · FastAPI · PostgreSQL JSONB · Redis · RQ · Sentence Transformers · Qwen3 · Docker Compose</p>
         <div class="project-links"><a class="pill" href="https://github.com/nikshitharapolu/focusfeed" target="_blank" rel="noreferrer">View source ↗</a></div>
       </div>
@@ -199,9 +202,9 @@
     <article class="project-card reveal" data-mark="F1">
       <div class="project-number">04</div><div class="project-content">
         <div class="project-labels"><span>Computer vision</span><span>Video analytics</span></div><h3>Vision-Based Formula 1 Race Analysis</h3>
-        <p class="project-summary">A computer vision pipeline that watches raw Formula 1 broadcast footage and narrates the race back in real time - detecting cars and events, tracking identities frame to frame, and generating commentary as it happens.</p>
+        <p class="project-summary">Detects cars and race events in Formula 1 footage and turns them into race commentary.</p>
         <div class="project-proof"><span><strong>11,058</strong> labeled images</span><span><strong>21</strong> classes</span><span><strong>0.8386</strong> mAP@0.5</span></div>
-        <ul><li>Fine-tuned YOLOv8s for car, team, and event detection.</li><li>Integrated ByteTrack for persistent multi-object tracking and rule-based NLG for commentary.</li></ul>
+        <ul><li>Fine-tuned YOLOv8s for detection and used ByteTrack to keep car identities consistent across frames.</li></ul>
         <p class="tech-line">Python · PyTorch · YOLOv8 · ByteTrack · NLG</p>
         <div class="project-links"><a class="pill orange" href="https://www.dropbox.com/scl/fo/x71idgrj137c665m3c3g6/ACdiEJdDxFWbHop97bkO0Pg?rlkey=fytodes2nm2145owsg5qlu766&amp;st=skuh1m0k&amp;dl=0" target="_blank" rel="noreferrer">Demo output ↗</a><a class="pill" href="https://github.com/nikshitharapolu/vision-based-f1-race-analysis" target="_blank" rel="noreferrer">View source ↗</a></div>
       </div>
@@ -211,7 +214,7 @@
 <section class="experience" id="experience">
   <div class="section-title reveal">
     <p class="micro">EXPERIENCE</p>
-    <h2>Reliability is a<br><em>design decision.</em></h2>
+    <h2>Building and improving<br><em>Ratings360.</em></h2>
   </div>
 
   <div class="experience-record reveal">
@@ -222,36 +225,33 @@
       <h3>Software Engineer</h3>
       <p class="company">S&amp;P Global Ratings · Hyderabad, India</p>
       <p class="experience-summary">
-        Developed full-stack features for Ratings360, S&amp;P Global Ratings’
-        customer-facing ratings platform. Built React and TypeScript interfaces,
-        extended Java and JavaScript services and REST APIs, and implemented
-        changes in Oracle SQL.
+        Contributed features and fixes to Ratings360, S&amp;P Global Ratings’
+        customer-facing ratings platform, working alongside developers in a
+        software engineering role focused on QA and test engineering.
       </p>
     </div>
 
     <div class="record-copy">
-      
-
       <ul>
         <li>
-          Cut testing time by <strong>over 65%</strong> by building a Python
-          automation framework with Selenium and pytest and integrating it
-          into Azure DevOps CI/CD.
+          <strong>Feature development:</strong> Implemented parts of a new
+          feature across the React/TypeScript UI, REST API, and Oracle database.
+          Contributed fixes in Java and JavaScript services and participated in code reviews.
         </li>
         <li>
-          Implemented a new Ratings360 feature across the Oracle database,
-          REST API, and React UI.
+          <strong>Cross-stack debugging:</strong> Worked with other teams to
+          trace incorrect data through UI, API, and database layers. Diagnosed
+          a Spark/Kafka pipeline issue and corrected the underlying SQL.
         </li>
         <li>
-          Added SQL and Databricks checks to catch data issues before release.
-          Traced a defect in a Spark/Kafka-fed data pipeline and corrected
-          the underlying SQL.
+          <strong>Internal tooling:</strong> Built Python tools that replaced
+          manual database-to-API comparisons and generated test data.
         </li>
         <li>
-          Led end-to-end testing during the platform migration. During user
-          acceptance testing, caught a UI defect that displayed correct data
-          in the wrong place. Explained the risk to the product owner, and
-          the release was postponed by a week.
+          <strong>Release automation:</strong> Cut regression testing time by
+          <strong>over 65%</strong> with Python, Selenium, and pytest in Azure
+          DevOps CI/CD. Supported the Ratings360 migration and caught a data
+          placement defect during user acceptance testing.
         </li>
       </ul>
     </div>

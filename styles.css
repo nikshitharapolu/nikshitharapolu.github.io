@@ -3140,10 +3140,22 @@ footer {
   color: var(--white, #f8fbff);
 }
 
-.project-card.creditdelta-card .project-number {
+.project-card.featured .project-number {
   align-self: start;
   height: auto;
   min-height: 60px;
+}
+
+.project-card:not(.featured) {
+  padding: clamp(20px, 2.2vw, 28px);
+}
+
+.project-card:not(.featured) h3 {
+  font-size: clamp(24px, 2.5vw, 36px);
+}
+
+.project-card:not(.featured) .project-number {
+  margin-bottom: 12px;
 }
 
 /* CreditDelta: slightly smaller title on desktop */
