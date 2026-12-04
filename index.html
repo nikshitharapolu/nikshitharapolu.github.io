@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23131b2a'/%3E%3Cpath d='M8 23V9h3l10 9V9h3v14h-3L11 14v9z' fill='%23ff5c35'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=3"></head>
+<link rel="stylesheet" href="./styles.css?v=4"></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="wordmark" href="#top"><span>NR</span> Nikshitha Rapolu</a>
@@ -17,7 +17,15 @@
 <main id="main">
 <section class="hero" id="top">
   <div class="hero-aside reveal"><p class="micro">PROFILE </p><p>Software engineer<br>AI/ML practitioner<br>MS Computer Science</p><div class="coordinates">UMASS AMHERST<br></div></div>
-  <div class="hero-main reveal"><p class="overline">I turn complex signals into</p><h1><span>useful,</span><br><em>trustworthy</em><br><span>systems.</span></h1><p class="hero-note">I work across tool-using AI agents, information retrieval, computer vision, and backend systems - usually wherever those four overlap.</p><div class="hero-links"><a href="https://github.com/nikshitharapolu" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
+  <div class="hero-main reveal">
+    <p class="overline">I turn complex signals into</p>
+    <h1><span>useful,</span><br><em>trustworthy</em><br><span>systems.</span></h1>
+    <p class="hero-note">I build AI agents with guarded tool access, search systems that surface evidence, and the software behind them.</p>
+    <div class="hero-links">
+      <a href="#projects">View Projects</a>
+      <a href="https://github.com/nikshitharapolu" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </div>
   <aside class="hero-signal" aria-label="Engineering focus">
     <div class="signal-kicker"><span>ENGINEERING FOCUS</span><i>OPEN TO WORK</i></div>
     <p class="signal-statement">Systems that are secure by design and grounded in evidence - not just accurate in a demo.</p>
@@ -29,7 +37,6 @@
       <strong>Build · Validate · Secure · Deploy</strong>
       <p>Models are the starting point. Systems that hold up in production are the goal.</p>
     </div>
-    <a href="#projects">VIEW PROJECTS <span>↘</span></a>
   </aside>
 </section>
 <div class="capability-rail stack-dock" aria-label="Core technology stack">
@@ -106,13 +113,8 @@
           records decisions in a redacted audit log.
         </li>
         <li>
-          <strong>Standalone Mastra CLI:</strong> A Node.js chat uses the same
-          Python research tools over MCP to look up companies and compare
-          filings. When Gemini hit a quota limit, the built-in demo still
-          returned the same
-          <strong>1.59% decrease in Apple’s quarterly revenue</strong>
-          with both SEC filing IDs. Guided prompts let users run custom
-          comparisons without AI.
+          <strong>Standalone Mastra CLI:</strong> A terminal chat uses the same
+          MCP research tools and falls back to guided prompts when Gemini is unavailable.
         </li>
       </ul>
 
@@ -232,13 +234,13 @@
 
       <ul>
         <li>
-          Delivered about 90% of one new feature, implementing changes across
-          the database, API, and React UI.
-        </li>
-        <li>
           Cut testing time by <strong>over 65%</strong> by building a Python
           automation framework with Selenium and pytest and integrating it
           into Azure DevOps CI/CD.
+        </li>
+        <li>
+          Implemented a new Ratings360 feature across the Oracle database,
+          REST API, and React UI.
         </li>
         <li>
           Added SQL and Databricks checks to catch data issues before release.
