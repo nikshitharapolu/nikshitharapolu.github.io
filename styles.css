@@ -3242,3 +3242,32 @@ footer {
     align-self: start;
   }
 }
+.project-card[data-mark="F1"] .f1-results {
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgb(79 209 173 / 20%);
+  border-radius: 12px;
+  background: rgb(79 209 173 / 4%);
+}
+
+.project-card[data-mark="F1"] .f1-results h4 {
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+}
+
+.project-card[data-mark="F1"] .f1-results p {
+  margin: 0 0 0.875rem;
+}
+
+.project-card[data-mark="F1"] .f1-results .project-proof {
+  margin: 0;
+}
+
+@media (min-width: 1101px) {
+  .project-card[data-mark="F1"] .f1-results {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    align-self: center;
+    margin: 0;
+  }
+}
