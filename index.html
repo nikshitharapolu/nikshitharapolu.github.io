@@ -141,33 +141,34 @@
         <h3>Hybrid Search &amp; Secure RAG Platform</h3>
 
         <p class="project-summary">
-          Find scientific papers across disciplines by entering a research
-          question or claim. Explore ranked abstracts and follow citations
-          to the original papers.
+          Ask a research question to find relevant scientific papers. Search
+          OpenAlex, inspect ranked abstracts, and follow links to the original work.
         </p>
 
         <ul>
           <li>
-            <strong>Hybrid search:</strong> Combined BM25 and MiniLM to improve
-            SciFact Recall@10 from 77.6% to 83.7%.
+            <strong>Hybrid retrieval:</strong> Combined BM25 and MiniLM to improve
+            SciFact Recall@10 by 6.09 percentage points over BM25 alone.
           </li>
           <li>
-            <strong>Evidence checks:</strong> LangGraph checks relevance and
-            returns a cited abstract only when there’s enough evidence.
+            <strong>Guided evidence:</strong> LangGraph checks relevance, rewrites the
+            query at most once, and shows cited excerpts or abstains when evidence is
+            insufficient.
           </li>
           <li>
-            <strong>Data pipeline:</strong> Built a local PySpark pipeline
-            that deduplicates papers and exports them to Parquet for indexing.
+            <strong>Index publishing:</strong> PySpark prepares the corpus, and
+            Airflow publishes a new index only after a smoke search passes. A failed
+            run left the previous index searchable.
           </li>
         </ul>
 
         <div class="project-proof">
-          <span><strong>+9.7%</strong> NDCG@10 vs. BM25</span>
-          <span><strong>20,000</strong> documents processed locally</span>
+          <span><strong>83.66%</strong> SciFact Recall@10</span>
+          <span><strong>19,978</strong> documents indexed locally</span>
         </div>
 
         <p class="tech-line">
-          Python · PySpark · OpenAlex · LangGraph · React · FastAPI · AWS ECS
+          Python · BM25 · MiniLM · PySpark · Airflow · LangGraph · OpenAlex · React
         </p>
 
         <div class="project-links">
@@ -190,14 +191,31 @@
       <div class="project-number">03</div><div class="project-content">
         <div class="project-labels"><span>Personalized AI</span><span>Recommendation System</span></div><h3>FocusFeed</h3>
         <p class="project-summary">
-          Turns an Instagram activity export into a personalized news briefing
-          that adapts to reader feedback.
+          Turn a one-time Instagram activity export into a personalized news briefing
+          with source links. Feedback in the app helps rank future stories.
         </p>
+
         <ul>
-          <li>Ranks and deduplicates articles across three news sources, then generates cited summaries with Qwen3.</li>
-          <li>Runs scheduled and on-demand refreshes with Redis and RQ.</li>
+          <li>
+            <strong>Local summaries:</strong> Qwen3 runs through Ollama and summarizes
+            articles when full text is available. Otherwise, the app shows a labeled
+            feed preview.
+          </li>
+          <li>
+            <strong>Worker recovery:</strong> In a restart test, Temporal retried an
+            interrupted refresh and PostgreSQL stored exactly one digest.
+          </li>
         </ul>
-        <p class="tech-line">Python · FastAPI · PostgreSQL JSONB · Redis · RQ · Sentence Transformers · Qwen3 · Docker Compose</p>
+
+        <p class="tech-line">
+          Python · FastAPI · PostgreSQL · Temporal · MiniLM · Qwen3 · Ollama
+        </p>
+        <a
+            class="pill orange"
+            href="https://nikshitharapolu.github.io/focusfeed/"
+            target="_blank"
+            rel="noreferrer"
+          >Sample briefing ↗</a>
         <div class="project-links"><a class="pill" href="https://github.com/nikshitharapolu/focusfeed" target="_blank" rel="noreferrer">View source ↗</a></div>
       </div>
     </article>
