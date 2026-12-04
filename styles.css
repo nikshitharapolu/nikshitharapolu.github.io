@@ -3220,3 +3220,25 @@ footer {
   --accent: #efb84e;
   --project-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3M8 14h8'/%3E%3C/svg%3E");
 }
+/* Formula 1: restore the eye icon and teal accent */
+.project-card[data-mark="F1"] {
+  --accent: #4fd1ad;
+  --project-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Cpath d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+}
+
+/* Keep the technical note compact instead of stretching it into a panel */
+.project-card[data-mark="F1"] .project-content > ul {
+  align-self: start;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 0 1.1rem;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+@media (min-width: 1101px) {
+  .project-card[data-mark="F1"] .project-content > .project-proof {
+    align-self: start;
+  }
+}
