@@ -5,8 +5,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23131b2a'/%3E%3Cpath d='M8 23V9h3l10 9V9h3v14h-3L11 14v9z' fill='%23ff5c35'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=5"></head>
-<body><a class="skip" href="#main">Skip to content</a>
+<link rel="stylesheet" href="./styles.css?v=17">
+<link rel="stylesheet" href="./assets/swishy-embed.css?v=20">
+<script type="module" src="./assets/swishy-embed.js?v=17"></script>
+</head>
+<body>
+  <dialog class="swishy-intro" id="swishy-intro"
+  aria-label="Portfolio opening animation">
+<div id="swishy-stage" aria-hidden="true"></div>
+</dialog>
+  <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="wordmark" href="#top"><span>NR</span> Nikshitha Rapolu</a>
   <nav aria-label="Primary"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#publication">Research</a><a href="#about">Skills</a><a href="#education">Education</a></nav>
@@ -25,6 +33,18 @@
       <a href="https://github.com/nikshitharapolu" target="_blank" rel="noreferrer">GitHub ↗</a>
     </div>
   </div>
+  <div class="hero-right">
+  <div class="hello-slot">
+    <div class="luffy-peek" aria-hidden="true">
+      <img alt="" width="448" height="356" decoding="async" data-src="./assets/luffy-sticker.webp">
+      <span class="peek-bubble">Yo !</span>
+    </div>
+    <div class="hello-strip" aria-label="Featured projects">
+      <a class="pt-item" href="#p-creditdelta"><span class="pt-kicker live"><i></i>AGENT SECURITY · LIVE</span><strong>CreditDelta MCP Guardian</strong><span class="pt-line">An agent that researches financial data behind a security boundary.</span><em>See how it works ↗</em></a>
+      <a class="pt-item" href="#p-search"><span class="pt-kicker"><i></i>RETRIEVAL · RAG</span><strong>Hybrid Search &amp; Secure RAG</strong><span class="pt-line">SciFact Recall@10 improved from 77.6% to 83.7%.</span><em>See the results ↗</em></a>
+      <a class="pt-item" href="#p-focusfeed"><span class="pt-kicker"><i></i>PERSONAL AI · WORKFLOWS</span><strong>FocusFeed</strong><span class="pt-line">A personal digest on Temporal workflows that survive worker restarts.</span><em>See the workflow ↗</em></a>
+    </div>
+  </div>
   <aside class="hero-signal" aria-label="Engineering focus">
     <div class="signal-kicker"><span>ENGINEERING FOCUS</span><i>OPEN TO WORK</i></div>
     <p class="signal-statement">Systems that are secure by design and grounded in evidence - not just accurate in a demo.</p>
@@ -37,6 +57,7 @@
       <p>Models are the starting point. Systems that hold up in production are the goal.</p>
     </div>
   </aside>
+</div>
 </section>
 <div class="capability-rail stack-dock" aria-label="Core technology stack">
   <span class="stack-label">CORE STACK</span>
@@ -88,7 +109,7 @@
   <header class="readable-heading reveal"><p class="micro">PROJECTS</p><div><h2>Work that solves<br><em>real problems.</em></h2><p>Four systems, each built the way I'd want to inherit them - documented, tested, and grounded in real data.</p></div></header>
   <div class="project-list">
     <!-- <article class="project-card featured reveal" data-mark="CD">-->
-    <article class="project-card featured reveal creditdelta-card" data-mark="CD">
+    <article class="project-card featured reveal creditdelta-card" id="p-creditdelta" data-mark="CD">
       <div class="project-number">01</div><div class="project-content">
         <div class="project-labels"><span>MCP Security</span><span>Financial research</span><span>Live</span></div>
         <h3>CreditDelta MCP Guardian</h3>
@@ -127,7 +148,7 @@
         <div class="project-links"><a class="pill orange" href="https://creditdelta-mcp-guardian.streamlit.app/" target="_blank" rel="noreferrer">Live demo ↗</a><a class="pill" href="https://github.com/nikshitharapolu/creditdelta-mcp-guardian" target="_blank" rel="noreferrer">View source ↗</a></div>
       </div>
     </article>
-    <article class="project-card featured reveal" data-mark="IR">
+    <article class="project-card featured reveal" id="p-search" data-mark="IR">
       <div class="project-number">02</div>
 
       <div class="project-content">
@@ -186,7 +207,7 @@
         </div>
       </div>
     </article>
-    <article class="project-card reveal" data-mark="FF">
+    <article class="project-card reveal" id="p-focusfeed" data-mark="FF">
       <div class="project-number">03</div><div class="project-content">
         <div class="project-labels"><span>Personalized AI</span><span>Recommendation System</span></div><h3>FocusFeed</h3>
         <p class="project-summary">
@@ -454,4 +475,4 @@
 <section class="profile" id="about"><div class="profile-intro reveal"><p class="micro">TECHNICAL EXPERTISE</p><h2>I don't just train models - I ship them.</h2><p>A working model in a notebook isn't the finish line. Security, testing, and deployment are where I spend most of my time - that's what turns a model into something people can trust.</p></div><div class="profile-grid reveal"><article><span>01</span><h3>AI / ML</h3><p>PyTorch · LLMs · Transformers · Neural Networks · Computer Vision (YOLOv8)</p></article><article><span>02</span><h3>IR / NLP</h3><p>BM25 · Dense Retrieval · Hybrid Search · Sentence Transformers · Semantic Search · RAG · MCP</p></article><article><span>03</span><h3>Systems</h3><p>Python · Java · C · SQL · JavaScript · Data Structures &amp; Algorithms · REST APIs · OOP · Distributed Systems · Automated Testing · CI/CD · Git · Linux · Docker</p></article><article><span>04</span><h3>Data / Web</h3><p>PostgreSQL · MySQL · Oracle · ETL · Database Design · Query Optimization · React · Node.js · Express · FastAPI · HTML/CSS · PHP · Streamlit · Selenium · Databricks · Azure DevOps</p></article></div></section>
 <section class="education" id="education"><p class="micro">EDUCATION</p><div class="degree reveal"><div><span>JAN 2025 — DEC 2026</span><h3>University of Massachusetts Amherst</h3><p>MS in Computer Science</p><p class="coursework">Machine Learning · Neural Networks · Trustworthy and Responsible AI · NLP · Database Systems · Software Engineering · Information Retrieval · Statistics · Data Science Fundamentals</p></div><strong>3.96<small>GPA</small></strong></div><div class="degree reveal"><div><span>AUG 2019 — JUN 2023</span><h3>Vasavi College of Engineering</h3><p>BE in Computer Science &amp; Engineering</p></div><strong>3.68<small>GPA</small></strong></div></section>
 <section class="closing reveal"><p class="micro">CURRENTLY</p><h2>Looking for teams solving<br><em>difficult, useful problems.</em></h2><p>Open to full-time AI/ML and software engineering opportunities across the United States.</p><div><a class="pill orange" href="mailto:nikshitharapolu@gmail.com">Email me ↗</a><a class="pill" href="https://www.linkedin.com/in/nikshitha-rapolu-18960321a/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="pill" href="https://github.com/nikshitharapolu" target="_blank" rel="noreferrer">GitHub ↗</a></div></section>
-</main><footer><span>© <span id="year"></span> Nikshitha Rapolu</span><span>AI/ML · SEARCH · SOFTWARE</span><a href="#top">BACK TO TOP ↑</a></footer><script src="script.js"></script></body></html>
+</main><footer><span>© <span id="year"></span> Nikshitha Rapolu</span><span>AI/ML · SEARCH · SOFTWARE</span><a href="#top">BACK TO TOP ↑</a></footer><script src="script.js?v=6"></script></body></html>

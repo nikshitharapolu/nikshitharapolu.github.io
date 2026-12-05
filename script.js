@@ -289,3 +289,26 @@ if (
       );
     });
 }
+/* Luffy peeks only after the intro dialog has closed and the hero card has fully settled. */
+(function () {
+  var v = document.querySelector('.luffy-peek img');
+  if (!v) return;
+  var root = document.documentElement, dlg = document.getElementById('swishy-intro'), started = false, sawOpen = false, waited = 0;
+  function go() {
+    if (started) return;
+    started = true;
+    root.classList.add('hero-settled');
+    v.src = v.getAttribute('data-src');
+  }
+  function poll() {
+    if (started) return;
+    var playing = root.classList.contains('swishy-playing') || (dlg && dlg.open);
+    if (playing) { sawOpen = true; setTimeout(poll, 100); return; }
+    if (sawOpen) { setTimeout(go, 450); return; }   /* intro just closed: let the card finish rising */
+    waited += 100;
+    if (waited >= 600) { setTimeout(go, 600); return; } /* no intro at all */
+    setTimeout(poll, 100);
+  }
+  try { new Image().src = v.getAttribute('data-src'); } catch (e) {}
+  window.addEventListener('load', poll);
+})();
