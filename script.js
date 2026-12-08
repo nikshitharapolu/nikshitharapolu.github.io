@@ -1,3 +1,30 @@
+const themeToggle = document.querySelector('.theme-toggle');
+
+if (themeToggle) {
+  const root = document.documentElement;
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const toggleLabel = themeToggle.querySelector('.theme-toggle-label');
+
+  function applyTheme(dark) {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    themeToggle.setAttribute('aria-pressed', String(dark));
+    toggleLabel.textContent = dark ? 'Light' : 'Dark';
+    themeColor.content = dark ? '#1b1715' : '#ede7de';
+  }
+
+  applyTheme(root.dataset.theme === 'dark');
+  themeToggle.hidden = false;
+  themeToggle.addEventListener('click', () => {
+    const dark = root.dataset.theme !== 'dark';
+    applyTheme(dark);
+    try {
+      localStorage.setItem('portfolio-theme', root.dataset.theme);
+    } catch {
+      // The toggle still works when browser storage is unavailable.
+    }
+  });
+}
+
 const year = document.getElementById("year");
 
 if (year) {
@@ -132,7 +159,9 @@ if (
     const delay =
       Math.min(index % 3, 2) * 70;
 
-    item.style.transitionDelay = `${delay}ms`;
+    if (!item.classList.contains("project-reveal")) {
+      item.style.transitionDelay = `${delay}ms`;
+    }
     revealObserver.observe(item);
   });
 }
@@ -289,26 +318,453 @@ if (
       );
     });
 }
-/* Luffy peeks only after the intro dialog has closed and the hero card has fully settled. */
-(function () {
-  var v = document.querySelector('.luffy-peek img');
-  if (!v) return;
-  var root = document.documentElement, dlg = document.getElementById('swishy-intro'), started = false, sawOpen = false, waited = 0;
-  function go() {
-    if (started) return;
-    started = true;
-    root.classList.add('hero-settled');
-    v.src = v.getAttribute('data-src');
+/* Start the peek as soon as the Engineering Focus card finishes its entrance. */
+const luffySticker = document.querySelector('.luffy-peek img');
+const introDialog = document.getElementById('swishy-intro');
+const focusCard = document.querySelector('.hero-signal');
+const stickerReady = luffySticker?.decode().catch(() => {});
+
+async function startLuffyPeek() {
+  if (!reducedMotion) {
+    const cardEntrance = (focusCard?.getAnimations?.() ?? [])
+      .filter((animation) => ['opacity', 'transform'].includes(animation.transitionProperty))
+      .map((animation) => animation.finished);
+
+    await Promise.allSettled([stickerReady, ...cardEntrance]);
+
+    // Give the fully rendered card a brief beat before starting the peek.
+    await new Promise((resolve) => window.setTimeout(resolve, 90));
   }
-  function poll() {
-    if (started) return;
-    var playing = root.classList.contains('swishy-playing') || (dlg && dlg.open);
-    if (playing) { sawOpen = true; setTimeout(poll, 100); return; }
-    if (sawOpen) { setTimeout(go, 450); return; }   /* intro just closed: let the card finish rising */
-    waited += 100;
-    if (waited >= 600) { setTimeout(go, 600); return; } /* no intro at all */
-    setTimeout(poll, 100);
+  document.documentElement.classList.add('hero-settled');
+
+  playLuffyYo(false);
+}
+
+// Luffy's wave: fade in, hold about 0.85s, fade out. Replayable from the status pill or the palette.
+const luffyPeek = document.querySelector('.luffy-peek');
+const luffyGif = luffyPeek?.querySelector('img');
+const luffyGifBase = luffyGif ? luffyGif.getAttribute('src').split('?')[0] : '';
+let luffyTimer;
+function playLuffyYo(replay) {
+  if (!luffyPeek || reducedMotion) return;
+  window.clearTimeout(luffyTimer);
+  luffyPeek.classList.remove('is-visible', 'is-gone');
+  luffyPeek.classList.toggle('is-replay', replay);
+  // A fresh query string makes the browser restart the GIF from frame 1
+  if (luffyGif) luffyGif.src = `${luffyGifBase}?t=${Date.now()}`;
+  void luffyPeek.offsetWidth;
+  requestAnimationFrame(() => luffyPeek.classList.add('is-visible'));
+  luffyTimer = window.setTimeout(() => {
+    luffyPeek.classList.remove('is-visible');
+    luffyPeek.classList.add('is-gone');
+  }, 950);
+}
+document.addEventListener('luffy-yo', () => playLuffyYo(true));
+
+// The Amherst status pill replays the wave on click, Enter or Space
+const helloPill = document.querySelector('.hello-strip');
+if (helloPill) {
+  if (reducedMotion) {
+    helloPill.setAttribute('role', 'group');
+    helloPill.removeAttribute('tabindex');
+    helloPill.removeAttribute('title');
+  } else {
+    helloPill.addEventListener('click', () => playLuffyYo(true));
+    helloPill.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playLuffyYo(true); }
+    });
   }
-  try { new Image().src = v.getAttribute('data-src'); } catch (e) {}
-  window.addEventListener('load', poll);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (introDialog?.open) {
+    introDialog.addEventListener('close', startLuffyPeek, { once: true });
+  } else {
+    startLuffyPeek();
+  }
+}, { once: true });
+
+
+/* Hollow Purple band: dark entrance, spheres close in, arc, blackout, blast */
+(() => {
+  const band = document.getElementById('hollow');
+  if (!band) return;
+  const stage = band.querySelector('.pb-stage');
+  const bolts = band.querySelectorAll('.pb-bolt path');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let raf = 0, state = 'idle';
+  const set = (k, v) => band.style.setProperty(k, typeof v === 'number' ? v.toFixed(3) : v);
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const ease = (x) => 1 - Math.pow(1 - x, 3);
+  const reset = () => {
+    cancelAnimationFrame(raf); state = 'idle'; const v0 = band.querySelector('.pb-video'); if (v0) { v0.pause(); v0.currentTime = 0; }
+    set('--p', 0); set('--o', 0); set('--eb', 1); set('--er', 1);
+    band.classList.remove('dark', 'blackout', 'boom', 'fired');
+    bolts.forEach((b) => b.setAttribute('d', ''));
+  };
+  const bolt = (p) => {
+    if (p < 0.2) { bolts.forEach((b) => b.setAttribute('d', '')); return; }
+    const W = 900, xr = W * (0.14 + 0.36 * p), xb = W * (0.86 - 0.36 * p), y = 95, n = 9;
+    bolts.forEach((b, j) => {
+      let d = 'M' + xr.toFixed(0) + ' ' + y;
+      for (let i = 1; i < n; i++) {
+        const x = xr + (xb - xr) * i / n, amp = (10 + 30 * p) * (j ? 1.6 : 1);
+        d += ' L' + x.toFixed(0) + ' ' + (y + (Math.random() - 0.5) * amp).toFixed(0);
+      }
+      b.setAttribute('d', d + ' L' + xb.toFixed(0) + ' ' + y);
+    });
+  };
+  const video = band.querySelector('.pb-video');
+  const finish = () => {
+    if (state !== 'run') return;
+    state = 'boom';
+    band.classList.add('boom');
+    setTimeout(() => {
+      if (state !== 'boom') return;
+      band.classList.remove('dark');
+      band.classList.add('fired'); state = 'done';
+    }, 1100);
+  };
+  const run = () => {
+    state = 'run';
+    band.classList.add('dark');
+    if (!video) { setTimeout(finish, 800); return; }
+    video.currentTime = 0;
+    video.onended = finish;
+    const watch = () => {
+      if (state !== 'run') return;
+      if (video.duration && video.currentTime >= video.duration - 0.06) { finish(); return; }
+      raf = requestAnimationFrame(watch);
+    };
+    const pr = video.play();
+    if (pr && pr.catch) pr.catch(() => setTimeout(finish, 600));
+    raf = requestAnimationFrame(watch);
+    setTimeout(finish, (video.duration || 4.3) * 1000 + 2500);
+  };
+  if (video) video.load();
+  const check = () => {
+    const r = band.getBoundingClientRect(), vh = window.innerHeight;
+    const center = r.top + r.height / 2;
+    const visible = r.bottom > 0 && r.top < vh;
+    if (state === 'idle' && center < vh * 0.78 && center > vh * 0.1) {
+      if (still) { set('--p', 1); band.classList.add('fired'); state = 'done'; } else run();
+    } else if (!visible && state !== 'idle') reset();
+  };
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  check();
+})();
+
+
+// Hero status card: status line and Eastern time
+(() => {
+  const t = document.getElementById('amh-time');
+  const s = document.getElementById('amh-status');
+  if (!t || !s) return;
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' });
+  function tick() {
+    const p = Object.fromEntries(fmt.formatToParts(new Date()).map((x) => [x.type, x.value]));
+    const h = Number(p.hour) % 24, m = Number(p.minute), mins = h * 60 + m;
+    t.textContent = `${h % 12 || 12}:${p.minute} ${h < 12 ? 'AM' : 'PM'} ET`;
+    s.textContent =
+      mins < 360 ? '😴 Asleep. Or maybe not, maybe one more episode.' :
+      mins < 540 ? '☕ Coffee first, then code.' :
+      mins < 960 ? '💻 At my desk, building things.' :
+      mins < 1170 ? '⚡ Deep in code. Say hi anyway.' :
+      mins < 1350 ? '🎧 Winding down, probably with music on.' :
+      '🌙 Late night, one more commit.';
+  }
+  tick();
+  setInterval(tick, 30000);
+})();
+
+// Jujutsu section: game-menu that steps through five techniques
+(() => {
+  const dx = document.getElementById('domain');
+  if (!dx) return;
+  const menu = document.getElementById('dx-menu');
+  const hl = document.getElementById('dx-hl');
+  const stg = document.getElementById('dx-stg');
+  const sp = document.getElementById('dx-sp');
+  const items = [...menu.querySelectorAll('.dx-it')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let idx = 0, paused = false, locked = false, timer = null, visible = false;
+
+  const cv = document.getElementById('dx-cv');
+  let hpStop = null, hpTimer = null;
+  function clearCv() { const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); }
+  function sizeCv() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
+    cv.width = Math.max(1, r.width * dpr); cv.height = Math.max(1, r.height * dpr);
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, W: r.width, H: r.height };
+  }
+  function stopHP() { clearTimeout(hpTimer); if (hpStop) hpStop(); hpStop = null; clearCv(); }
+  function orb(ctx, x, y, r, core, mid, outer) {
+    const g = ctx.createRadialGradient(x, y, r * 0.08, x, y, r);
+    g.addColorStop(0, core); g.addColorStop(0.32, mid); g.addColorStop(0.68, outer); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  function bolt(ctx, x1, y1, x2, y2, color) {
+    ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x1, y1);
+    for (let i = 1; i < 6; i++) { const t = i / 6; ctx.lineTo(x1 + (x2 - x1) * t + (Math.random() - 0.5) * 14, y1 + (y2 - y1) * t + (Math.random() - 0.5) * 14); }
+    ctx.lineTo(x2, y2); ctx.stroke();
+  }
+  const PURPLE = ['#ffffff', 'rgba(192,132,252,0.95)', 'rgba(107,33,168,0.65)'];
+  function staticHP() { const { ctx, W, H } = sizeCv(); orb(ctx, W * 0.5, H - 100, 38, ...PURPLE); }
+  function playHP() {
+    const { ctx, W, H } = sizeCv(), cx = W * 0.5, cy = H - 100, mergeTime = 0.65, DISP = 0.9;
+    const sparks = []; let start = null, raf, burst = false;
+    function frame(ts) {
+      if (!visible) { raf = requestAnimationFrame(frame); return; }
+      if (!start) start = ts;
+      const t = (ts - start) / 1000;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      if (t < mergeTime) {
+        const p = t / mergeTime, ease = Math.pow(p, 1.7), offset = (1 - ease) * (W * 0.36);
+        const waveY = Math.sin(p * Math.PI * 2) * (1 - p) * 10;
+        const bx = cx - offset, by = cy - waveY, rx = cx + offset, ry = cy + waveY;
+        sparks.push({ x: bx, y: by, vx: -1 - Math.random() * 1.5, vy: (Math.random() - 0.5) * 2, life: 1, rgb: '59,130,246' },
+                    { x: rx, y: ry, vx: 1 + Math.random() * 1.5, vy: (Math.random() - 0.5) * 2, life: 1, rgb: '239,68,68' });
+        if (p > 0.45) bolt(ctx, bx, by, rx, ry, 'rgba(192,132,252,0.85)');
+        const size = 26 + p * 6;
+        orb(ctx, bx, by, size, '#ffffff', 'rgba(56,189,248,0.95)', 'rgba(29,78,216,0.5)');
+        orb(ctx, rx, ry, size, '#ffffff', 'rgba(248,113,113,0.95)', 'rgba(185,28,28,0.5)');
+      } else {
+        const post = t - mergeTime;
+        if (post < 0.45) {
+          const rp = post / 0.45;
+          ctx.beginPath(); ctx.arc(cx, cy, 12 + rp * 110, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(216,180,254,${1 - rp})`; ctx.lineWidth = 3.5 * (1 - rp); ctx.stroke();
+        }
+        if (post < DISP && Math.random() < 0.75) {
+          const a = Math.random() * Math.PI * 2, d = 12 + Math.random() * 16;
+          sparks.push({ x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d, vx: Math.cos(a) * (0.6 + Math.random() * 1.4), vy: Math.sin(a) * (0.6 + Math.random() * 1.4), life: 1, rgb: '168,85,247' });
+        }
+        if (post < DISP && Math.random() < 0.45) {
+          const a1 = Math.random() * Math.PI * 2, a2 = a1 + 1.8;
+          bolt(ctx, cx + Math.cos(a1) * 18, cy + Math.sin(a1) * 18, cx + Math.cos(a2) * 24, cy + Math.sin(a2) * 24, 'rgba(233,213,255,0.8)');
+        }
+        const pop = post < 0.18 ? 1 + Math.sin((post / 0.18) * Math.PI) * 0.35 : 1;
+        if (post >= DISP && !burst) {
+          burst = true;
+          for (let n = 0; n < 48; n++) {
+            const a = Math.random() * Math.PI * 2, v = 1.5 + Math.random() * 3.2;
+            sparks.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.5, life: 1, d: 0.02 + Math.random() * 0.012, rgb: n % 3 ? '168,85,247' : '216,180,254' });
+          }
+        }
+        const k = post < DISP ? 1 : Math.max(0, 1 - (post - DISP) / 0.35);
+        if (k > 0) { ctx.globalAlpha = k; orb(ctx, cx, cy, (38 + Math.sin(t * 28) * 3) * pop * (0.4 + 0.6 * k), ...PURPLE); ctx.globalAlpha = 1; }
+      }
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i]; s.x += s.vx; s.y += s.vy; s.life -= s.d || 0.04;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.fillStyle = `rgba(${s.rgb},${s.life})`; ctx.beginPath(); ctx.arc(s.x, s.y, 2.2 * s.life, 0, Math.PI * 2); ctx.fill();
+      }
+      if (t - mergeTime > DISP + 0.35 && sparks.length === 0) { clearCv(); return; }
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }
+
+  function burst() {
+    if (reduce) return;
+    const r = dx.getBoundingClientRect(), s = stg.getBoundingClientRect();
+    const cx = s.left - r.left + s.width * 0.5, cy = s.top - r.top + s.height * 0.5;
+    sp.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`);
+    sp.innerHTML = '';
+    for (let a = 0; a < 36; a++) {
+      const t = a / 36 * Math.PI * 2, l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      const r2 = 360 + (a % 3) * 70;
+      l.setAttribute('x1', cx + Math.cos(t) * 110); l.setAttribute('y1', cy + Math.sin(t) * 110);
+      l.setAttribute('x2', cx + Math.cos(t) * r2); l.setAttribute('y2', cy + Math.sin(t) * r2);
+      l.style.transformOrigin = `${cx}px ${cy}px`;
+      sp.appendChild(l);
+    }
+    sp.classList.remove('b'); void sp.getBoundingClientRect(); sp.classList.add('b');
+  }
+  function select(k, withBurst) {
+    idx = k;
+    items.forEach((el, j) => { el.classList.toggle('on', j === k); el.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
+    hl.style.top = items[k].offsetTop + 'px';
+    hl.style.height = items[k].offsetHeight + 'px';
+    const el = items[k];
+    document.getElementById('dx-big').textContent = el.textContent;
+    document.getElementById('dx-ln').textContent = el.dataset.line;
+    document.getElementById('dx-tg').textContent = el.dataset.tag;
+    stg.dataset.k = k;
+    menu.dataset.k = k;
+    items.forEach((b, j) => { b.tabIndex = j === k ? 0 : -1; });
+    stg.classList.remove('go'); void stg.offsetWidth; stg.classList.add('go');
+    dx.classList.remove('hp'); void dx.offsetWidth; if (k === 3 && !reduce) dx.classList.add('hp');
+    stopHP();
+    if (k === 3) { if (reduce) staticHP(); else hpTimer = setTimeout(() => { hpStop = playHP(); }, 500); }
+    if (withBurst) burst();
+  }
+  function tick() { if (!paused && !locked && visible) { const n = (idx + 1) % items.length; select(n, n === 0); } }
+  items.forEach((el, k) => {
+    el.addEventListener('mouseenter', () => { paused = true; select(k, false); });
+    el.addEventListener('mouseleave', () => { paused = false; });
+    el.addEventListener('focus', () => { paused = true; if (idx !== k) select(k, false); });
+    el.addEventListener('blur', () => { paused = false; });
+    el.addEventListener('click', () => { locked = true; select(k, false); });
+    el.addEventListener('keydown', (e) => {
+      const last = items.length - 1;
+      let n = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (k + 1) % items.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (k + last) % items.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = last;
+      if (n === null) return;
+      e.preventDefault();
+      locked = true;
+      items[n].focus();
+    });
+  });
+  select(0, false);
+  window.addEventListener('resize', () => { hl.style.top = items[idx].offsetTop + 'px'; hl.style.height = items[idx].offsetHeight + 'px'; });
+  if (!('IntersectionObserver' in window)) return;
+  let first = true;
+  new IntersectionObserver((entries) => {
+    visible = entries.some((e) => e.isIntersecting);
+    if (visible && first) { first = false; select(0, true); }
+    if (visible && !reduce && !timer) timer = setInterval(tick, 2500);
+    if (!visible && timer) { clearInterval(timer); timer = null; }
+  }, { threshold: 0.35 }).observe(dx);
+})();
+
+// Email links: shockwave ripple with a small damped shake
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const main = document.getElementById('main');
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a) return;
+    ['', 's2'].forEach((cls) => {
+      const r = document.createElement('span');
+      r.className = `shock ${cls}`.trim();
+      r.style.left = `${e.clientX}px`;
+      r.style.top = `${e.clientY}px`;
+      r.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(r);
+      r.addEventListener('animationend', () => r.remove());
+    });
+    if (main && main.animate) {
+      main.animate(
+        [{ translate: '0 0' }, { translate: '2px -2px' }, { translate: '-2px 1px' }, { translate: '1px -1px' }, { translate: '-1px 0' }, { translate: '0 0' }],
+        { duration: 320, easing: 'ease-out' }
+      );
+    }
+  });
+})();
+
+// Command palette (Cmd+K / Ctrl+K)
+(() => {
+  const dlg = document.getElementById('cmdk');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  const inp = document.getElementById('cmdk-in');
+  const list = document.getElementById('cmdk-ls');
+  const toast = document.getElementById('cmdk-toast');
+  const openBtn = document.getElementById('cmdk-open');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  const keyLabel = document.getElementById('cmdk-key');
+  if (keyLabel && !isMac) keyLabel.textContent = 'Ctrl K';
+  const go = (id) => () => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  };
+  const say = (msg) => {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(say.t);
+    say.t = setTimeout(() => toast.classList.remove('show'), 2000);
+  };
+  const mailLink = () => document.querySelector('a[href^="mailto:"]');
+  const cmds = [
+    ['/projects', 'Jump to projects', go('projects')],
+    ['/experience', 'Jump to experience', go('experience')],
+    ['/domain', 'Open the jujutsu menu', go('domain')],
+    ['/yo', "Replay Luffy's Yo!", () => {
+      document.getElementById('top')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+      window.setTimeout(() => document.dispatchEvent(new Event('luffy-yo')), reducedMotion ? 0 : 450);
+    }],
+    ['/theme', 'Switch light or dark', () => { const t = document.querySelector('.theme-toggle'); if (t) t.click(); }],
+    ['/email', 'Copy my email', () => {
+      const a = mailLink();
+      const addr = a ? a.getAttribute('href').replace(/^mailto:/, '') : '';
+      if (!addr) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(() => say('Email copied'), () => say(addr));
+      else say(addr);
+      if (!reduce) ['', 's2'].forEach((cls) => {
+        const r = document.createElement('span');
+        r.className = `shock ${cls}`.trim();
+        r.style.left = `${innerWidth / 2}px`;
+        r.style.top = `${innerHeight / 2}px`;
+        r.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(r);
+        r.addEventListener('animationend', () => r.remove());
+      });
+    }],
+  ];
+  let shown = cmds, sel = 0;
+  const run = (i) => {
+    const c = shown[i];
+    if (!c) return;
+    dlg.close();
+    setTimeout(c[2], 60);
+  };
+  const draw = () => {
+    list.innerHTML = '';
+    if (!shown.length) {
+      const li = document.createElement('li');
+      li.className = 'cmdk-none';
+      li.textContent = 'No matching command';
+      list.appendChild(li);
+      return;
+    }
+    shown.forEach((c, i) => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', String(i === sel));
+      const code = document.createElement('code');
+      code.textContent = c[0];
+      const span = document.createElement('span');
+      span.textContent = c[1];
+      li.append(code, span);
+      li.addEventListener('click', () => run(i));
+      li.addEventListener('mousemove', () => { if (sel !== i) { sel = i; draw(); } });
+      list.appendChild(li);
+    });
+  };
+  const open = () => {
+    inp.value = '';
+    shown = cmds;
+    sel = 0;
+    draw();
+    if (!dlg.open) dlg.showModal();
+    inp.focus();
+  };
+  if (openBtn) openBtn.addEventListener('click', open);
+  window.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (dlg.open) dlg.close(); else open();
+    }
+  });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  inp.addEventListener('input', () => {
+    const t = inp.value.toLowerCase().replace(/^\//, '').trim();
+    shown = cmds.filter((c) => `${c[0]} ${c[1]}`.toLowerCase().includes(t));
+    sel = 0;
+    draw();
+  });
+  inp.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, shown.length - 1); draw(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(sel - 1, 0); draw(); }
+    else if (e.key === 'Enter') { e.preventDefault(); run(sel); }
+  });
 })();

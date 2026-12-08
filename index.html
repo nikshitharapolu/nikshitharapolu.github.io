@@ -1,12 +1,21 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Nikshitha Rapolu — AI/ML engineer building secure agent systems, intelligent search, and computer vision. MS CS candidate at UMass Amherst, previously a software engineer at S&P Global Ratings.">
-<meta name="theme-color" content="#07111f"><title>Nikshitha Rapolu — AI/ML Engineer</title>
+<meta name="theme-color" content="#ede7de"><title>Nikshitha Rapolu — AI/ML Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23131b2a'/%3E%3Cpath d='M8 23V9h3l10 9V9h3v14h-3L11 14v9z' fill='%23ff5c35'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=17">
-<link rel="stylesheet" href="./assets/swishy-embed.css?v=20">
+<link href="https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@400;700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%238a5f36'/%3E%3Cpath d='M8 23V9h3l10 9V9h3v14h-3L11 14v9z' fill='%23ede7de'/%3E%3C/svg%3E">
+<script>
+  try {
+    if (localStorage.getItem('portfolio-theme') === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+      document.querySelector('meta[name="theme-color"]').content = '#1b1715';
+    }
+  } catch {}
+</script>
+<link rel="stylesheet" href="./styles.css?v=90">
+<link rel="stylesheet" href="./assets/swishy-embed.css?v=22">
+<link rel="stylesheet" href="./themes.css?v=5">
 <script type="module" src="./assets/swishy-embed.js?v=17"></script>
 </head>
 <body>
@@ -20,10 +29,19 @@
   <nav aria-label="Primary"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#publication">Research</a><a href="#about">Skills</a><a href="#education">Education</a></nav>
   <div class="sidebar-status"><span>OPEN TO WORK</span><small>Full-time AI/ML &amp; Software engineering roles</small></div>
   <div class="top-actions"><a href="mailto:nikshitharapolu@gmail.com" aria-label="Email Nikshitha" title="Email">Email</a><a href="https://www.linkedin.com/in/nikshitha-rapolu-18960321a/" target="_blank" rel="noreferrer" aria-label="Nikshitha on LinkedIn" title="LinkedIn">LinkedIn ↗</a><a href="https://github.com/nikshitharapolu" target="_blank" rel="noreferrer" aria-label="Nikshitha on GitHub" title="GitHub">GitHub ↗</a></div>
+  <button class="cmdk-trigger" id="cmdk-open" type="button" aria-haspopup="dialog" aria-label="Open command palette"><span id="cmdk-key">⌘K</span><span>Commands</span></button>
+  <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+    <span class="theme-moon" aria-hidden="true">☾</span>
+    <span class="theme-sun" aria-hidden="true">☀</span>
+    <span class="theme-toggle-label" aria-hidden="true">Dark</span>
+  </button>
 </header>
 <main id="main">
 <section class="hero" id="top">
-  <div class="hero-aside reveal"><p class="micro">PROFILE </p><p>Software engineer<br>AI/ML practitioner<br>MS Computer Science</p><div class="coordinates">UMASS AMHERST<br></div></div>
+  <div class="hero-aside reveal"><p class="micro">PROFILE </p><p>Software engineer<br>AI/ML practitioner<br>MS Computer Science</p><div class="coordinates">
+    <span class="location-globe" aria-hidden="true"><span></span></span>
+    <span>UMASS AMHERST</span>
+  </div></div>
   <div class="hero-main reveal">
     <p class="overline">I turn complex signals into</p>
     <h1><span>useful,</span><br><em>trustworthy</em><br><span>systems.</span></h1>
@@ -35,14 +53,17 @@
   </div>
   <div class="hero-right">
   <div class="hello-slot">
-    <div class="luffy-peek" aria-hidden="true">
-      <img alt="" width="448" height="356" decoding="async" data-src="./assets/luffy-sticker.webp">
-      <span class="peek-bubble">Yo !</span>
+    <div class="luffy-stage" aria-hidden="true">
+      <div class="luffy-peek">
+        <img alt="" width="200" height="200" decoding="async" src="./assets/luffy-monkey-d-luffy.gif">
+      </div>
     </div>
-    <div class="hello-strip" aria-label="Featured projects">
-      <a class="pt-item" href="#p-creditdelta"><span class="pt-kicker live"><i></i>AGENT SECURITY · LIVE</span><strong>CreditDelta MCP Guardian</strong><span class="pt-line">An agent that researches financial data behind a security boundary.</span><em>See how it works ↗</em></a>
-      <a class="pt-item" href="#p-search"><span class="pt-kicker"><i></i>RETRIEVAL · RAG</span><strong>Hybrid Search &amp; Secure RAG</strong><span class="pt-line">SciFact Recall@10 improved from 77.6% to 83.7%.</span><em>See the results ↗</em></a>
-      <a class="pt-item" href="#p-focusfeed"><span class="pt-kicker"><i></i>PERSONAL AI · WORKFLOWS</span><strong>FocusFeed</strong><span class="pt-line">A personal digest on Temporal workflows that survive worker restarts.</span><em>See the workflow ↗</em></a>
+    <div class="hello-strip" role="button" tabindex="0" title="Click for a Yo!" aria-label="Amherst status. Press to replay Luffy's Yo">
+      <span class="peek-bubble" aria-hidden="true">Yo!</span>
+      <div class="pt-item pt-status">
+        <strong id="amh-status">Say hi, I read every message.</strong>
+        <span class="pt-time" id="amh-time">ET</span>
+      </div>
     </div>
   </div>
   <aside class="hero-signal" aria-label="Engineering focus">
@@ -62,7 +83,14 @@
 <div class="capability-rail stack-dock" aria-label="Core technology stack">
   <span class="stack-label">CORE STACK</span>
   <div class="stack-items">
-<span data-mark="PY">Python</span><span data-mark="PT">PyTorch</span><span data-mark="SP">PySpark</span><span data-mark="API">FastAPI</span><span data-mark="MCP">MCP</span><span data-mark="DK">Docker</span></div></div>
+    <span><img src="./assets/stack/python.svg" alt="" width="25" height="23">Python</span>
+    <span><img src="./assets/stack/pytorch.svg" alt="" width="25" height="23">PyTorch</span>
+    <span><img src="./assets/stack/apachespark.svg" alt="" width="25" height="23">PySpark</span>
+    <span><img src="./assets/stack/fastapi.svg" alt="" width="25" height="23">FastAPI</span>
+    <span><img src="./assets/stack/modelcontextprotocol.svg" alt="" width="25" height="23">MCP</span>
+    <span><img src="./assets/stack/docker.svg" alt="" width="25" height="23">Docker</span>
+  </div>
+</div>
 <section class="project-lab legacy-project-lab" id="projects-old" aria-hidden="true">
   <header class="section-title reveal"><p class="micro">01 / PROJECT INDEX</p><h2>Selected systems,<br><em>opened up.</em></h2><p>Choose a case file to inspect the problem, approach, evidence, and implementation.</p></header>
   <div class="case-browser reveal">
@@ -105,50 +133,85 @@
     </div>
   </div>
 </section>
+<!-- HOLLOW PURPLE BAND (paused, uncomment to restore)
+<section class="purple-band" id="hollow" aria-label="Grounded plus guarded makes trustworthy systems">
+  <i class="pb-flash"></i>
+  <video class="pb-video" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="assets/clash-scene.webm" type="video/webm"><source src="assets/clash-scene.mp4" type="video/mp4"></video>
+  <img class="pb-ball" src="assets/purple-ball.png" alt="" width="300" height="300">
+  <div class="pb-stage">
+    <img class="pb-clash" src="assets/hand-clash.png" alt="" width="170" height="162">
+    <i class="pb-orb pb-blue"></i>
+    <i class="pb-orb pb-red"></i>
+    <i class="pb-orb pb-purple"></i>
+    <svg class="pb-bolt" viewBox="0 0 900 190" preserveAspectRatio="none" aria-hidden="true"><path d="" fill="none"/><path class="pb-bolt2" d="" fill="none"/></svg>
+    <i class="pb-boom"></i>
+    <span class="pb-rocks" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></span>
+    <i class="pb-burst"></i>
+    <i class="pb-ring"></i><i class="pb-ring pb-ring2"></i>
+    <span class="pb-sparks" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span>
+    <div class="pb-label pb-l-blue"><strong>Grounded</strong><small>retrieval, evidence</small></div>
+    <div class="pb-label pb-l-red"><strong>Guarded</strong><small>guardrails, security</small></div>
+    <div class="pb-label pb-l-purple"><strong>Trustworthy systems</strong><small>grounded + guarded</small></div>
+  </div>
+</section>
+-->
 <section class="projects-readable" id="projects">
-  <header class="readable-heading reveal"><p class="micro">PROJECTS</p><div><h2>Work that solves<br><em>real problems.</em></h2><p>Four systems, each built the way I'd want to inherit them - documented, tested, and grounded in real data.</p></div></header>
+  <header class="readable-heading">
+    <p class="micro">PROJECTS</p>
+    <div>
+      <h2>Work that solves<br><em>real problems.</em></h2>
+    </div>
+  </header>  
   <div class="project-list">
     <!-- <article class="project-card featured reveal" data-mark="CD">-->
-    <article class="project-card featured reveal creditdelta-card" id="p-creditdelta" data-mark="CD">
+    <article class="project-card featured reveal project-reveal creditdelta-card" id="p-creditdelta" data-mark="CD">
       <div class="project-number">01</div><div class="project-content">
         <div class="project-labels"><span>MCP Security</span><span>Financial research</span><span>Live</span></div>
         <h3>CreditDelta MCP Guardian</h3>
-        <p>
+        <p class="project-summary">
         Compare a public company’s financials across reporting periods, trace
         the figures to original SEC filings, and download a report in the live
         Streamlit app. A separate terminal chat lets you run comparisons in
         plain English.
       </p>
 
-      <ul>
-        <li>
-          <strong>Verified figures:</strong> Python retrieves SEC data and
-          calculates the changes. Gemini or Groq drafts reports from those
-          figures without doing the calculations.
-        </li>
-        <li>
-          <strong>Guarded tool access:</strong> The MCP gateway checks requests
-          before they run, requires human approval for sensitive actions, and
-          records decisions in a redacted audit log.
-        </li>
-        <li>
-          <strong>Standalone Mastra CLI:</strong> A terminal chat uses the same
-          MCP research tools and falls back to guided prompts when Gemini is unavailable.
-        </li>
-      </ul>
-
-        <div class="project-proof">
-          <span><strong>30/30</strong> financial comparisons validated</span>
-          <span><strong>1.00 macro-F1</strong> on 90 synthetic policy cases</span>
+        <div class="case-file-details">
+          <section class="case-file-build">
+            <h4>How I built it</h4>
+            <ul>
+              <li>
+                <strong>Verified figures:</strong> Python retrieves SEC data and
+                <mark class="note-hl">calculates the changes</mark><sup class="note-star" aria-hidden="true">*</sup>. Gemini or Groq drafts reports from those
+                figures without doing the calculations.
+              </li>
+              <li>
+                <strong>Guarded tool access:</strong> The MCP gateway checks requests
+                before they run, requires human approval for sensitive actions, and
+                records decisions in a redacted audit log.
+              </li>
+              <li>
+                <strong>Standalone Mastra CLI:</strong> A terminal chat uses the same
+                MCP research tools and falls back to guided prompts when Gemini is unavailable.
+              </li>
+            </ul>
+          </section>
+          <section class="case-file-results">
+            <h4>Results</h4>
+            <dl>
+              <div><dt>30/30</dt><dd>Financial comparisons validated</dd></div>
+              <div><dt>1.00</dt><dd>Macro-F1 on 90 synthetic policy cases</dd></div>
+            </dl>
+          </section>
         </div>
 
         <p class="tech-line">
           Python · MCP · Mastra · Node.js · Gemini · Groq · Streamlit · SEC EDGAR
         </p>
         <div class="project-links"><a class="pill orange" href="https://creditdelta-mcp-guardian.streamlit.app/" target="_blank" rel="noreferrer">Live demo ↗</a><a class="pill" href="https://github.com/nikshitharapolu/creditdelta-mcp-guardian" target="_blank" rel="noreferrer">View source ↗</a></div>
+        <p class="note-foot"><span aria-hidden="true">* </span>The model writes the report. Python does the maths. I trust only one of them with numbers.</p>
       </div>
     </article>
-    <article class="project-card featured reveal" id="p-search" data-mark="IR">
+    <article class="project-card featured reveal project-reveal" id="p-search" data-mark="IR">
       <div class="project-number">02</div>
 
       <div class="project-content">
@@ -167,8 +230,8 @@
 
         <ul>
           <li>
-            <strong>Hybrid retrieval:</strong> Combined BM25 and MiniLM to improve
-            SciFact Recall@10 by 6.09 percentage points over BM25 alone.
+            <strong>Hybrid retrieval:</strong> Combined BM25 and MiniLM to <mark class="note-hl">improve
+            SciFact Recall@10 by 6.09 percentage points</mark><sup class="note-star" aria-hidden="true">*</sup> over BM25 alone.
           </li>
           <li>
             <strong>Guided evidence:</strong> LangGraph checks relevance, rewrites the
@@ -205,13 +268,14 @@
             rel="noreferrer"
           >View source ↗</a>
         </div>
+        <p class="note-foot"><span aria-hidden="true">* </span>Went from 77.6 to 83.7 Recall@10, the week I started trusting evals over vibes.</p>
       </div>
     </article>
-    <article class="project-card reveal" id="p-focusfeed" data-mark="FF">
+    <article class="project-card reveal project-reveal" id="p-focusfeed" data-mark="FF">
       <div class="project-number">03</div><div class="project-content">
         <div class="project-labels"><span>Personalized AI</span><span>Recommendation System</span></div><h3>FocusFeed</h3>
         <p class="project-summary">
-          Turn a one-time Instagram activity export into a personalized news briefing
+          Turn a one-time Instagram activity export into a <mark class="note-hl">personalized news briefing</mark><sup class="note-star" aria-hidden="true">*</sup>
           with source links. Feedback in the app helps rank future stories.
         </p>
 
@@ -241,9 +305,10 @@
              target="_blank"
              rel="noreferrer">View source ↗</a>
         </div>
+        <p class="note-foot"><span aria-hidden="true">* </span>The same story from three sources shows up once. Dedup was the unglamorous part.</p>
       </div>
     </article>
-    <article class="project-card reveal" data-mark="MT">
+    <article class="project-card reveal project-reveal" data-mark="MT">
       <div class="project-number">04</div>
 
       <div class="project-content">
@@ -255,8 +320,8 @@
         <h3>MedToolTox</h3>
 
         <p class="project-summary">
-          A graduate research project that benchmarks whether misleading tool
-          descriptions can cause AI agents to take unauthorized actions in a
+          A graduate research project that benchmarks whether <mark class="note-hl">misleading tool
+          descriptions can cause AI agents to take unauthorized actions</mark><sup class="note-star" aria-hidden="true">*</sup> in a
           simulated healthcare environment. No real patient data or live
           clinical systems were used.
         </p>
@@ -285,9 +350,10 @@
         </p>
 
         <p class="tech-line">Graduate course research · Manuscript in preparation</p>
+        <p class="note-foot"><span aria-hidden="true">* </span>12 models, 1,360 tool descriptions, one uncomfortable finding: a well-worded tool can talk an agent into things.</p>
       </div>
     </article>
-<article class="project-card featured reveal" data-mark="F1">
+<article class="project-card featured reveal project-reveal" data-mark="F1">
   <div class="project-number">05</div>
 
   <div class="project-content">
@@ -299,8 +365,8 @@
 
       <h3>Vision-Based Formula 1 Race Analysis</h3>
       <p class="project-summary">
-        Detects cars and race events in Formula 1 footage and turns them
-        into race commentary.
+        Detects cars and race events in Formula 1 footage and <mark class="note-hl">turns them
+        into race commentary</mark><sup class="note-star" aria-hidden="true">*</sup>.
       </p>
       <p class="tech-line">Python · PyTorch · YOLOv8 · ByteTrack · NLG</p>
 
@@ -325,7 +391,8 @@
         <span><strong>0.8386</strong> mAP@0.5</span>
       </div>
     </div>
-  </div>
+    <p class="note-foot"><span aria-hidden="true">* </span>Lights out, boxes drawn, commentary on.</p>
+      </div>
 </article>
   </div>
 </section>
@@ -475,4 +542,32 @@
 <section class="profile" id="about"><div class="profile-intro reveal"><p class="micro">TECHNICAL EXPERTISE</p><h2>I don't just train models - I ship them.</h2><p>A working model in a notebook isn't the finish line. Security, testing, and deployment are where I spend most of my time - that's what turns a model into something people can trust.</p></div><div class="profile-grid reveal"><article><span>01</span><h3>AI / ML</h3><p>PyTorch · LLMs · Transformers · Neural Networks · Computer Vision (YOLOv8)</p></article><article><span>02</span><h3>IR / NLP</h3><p>BM25 · Dense Retrieval · Hybrid Search · Sentence Transformers · Semantic Search · RAG · MCP</p></article><article><span>03</span><h3>Systems</h3><p>Python · Java · C · SQL · JavaScript · Data Structures &amp; Algorithms · REST APIs · OOP · Distributed Systems · Automated Testing · CI/CD · Git · Linux · Docker</p></article><article><span>04</span><h3>Data / Web</h3><p>PostgreSQL · MySQL · Oracle · ETL · Database Design · Query Optimization · React · Node.js · Express · FastAPI · HTML/CSS · PHP · Streamlit · Selenium · Databricks · Azure DevOps</p></article></div></section>
 <section class="education" id="education"><p class="micro">EDUCATION</p><div class="degree reveal"><div><span>JAN 2025 — DEC 2026</span><h3>University of Massachusetts Amherst</h3><p>MS in Computer Science</p><p class="coursework">Machine Learning · Neural Networks · Trustworthy and Responsible AI · NLP · Database Systems · Software Engineering · Information Retrieval · Statistics · Data Science Fundamentals</p></div><strong>3.96<small>GPA</small></strong></div><div class="degree reveal"><div><span>AUG 2019 — JUN 2023</span><h3>Vasavi College of Engineering</h3><p>BE in Computer Science &amp; Engineering</p></div><strong>3.68<small>GPA</small></strong></div></section>
 <section class="closing reveal"><p class="micro">CURRENTLY</p><h2>Looking for teams solving<br><em>difficult, useful problems.</em></h2><p>Open to full-time AI/ML and software engineering opportunities across the United States.</p><div><a class="pill orange" href="mailto:nikshitharapolu@gmail.com">Email me ↗</a><a class="pill" href="https://www.linkedin.com/in/nikshitha-rapolu-18960321a/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="pill" href="https://github.com/nikshitharapolu" target="_blank" rel="noreferrer">GitHub ↗</a></div></section>
-</main><footer><span>© <span id="year"></span> Nikshitha Rapolu</span><span>AI/ML · SEARCH · SOFTWARE</span><a href="#top">BACK TO TOP ↑</a></footer><script src="script.js?v=6"></script></body></html>
+<section class="dx" id="domain" aria-label="If I were a jujutsu sorcerer">
+  <svg class="dx-ht" aria-hidden="true"><defs><pattern id="dx-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="rgba(248,243,231,.06)"/></pattern></defs><rect width="100%" height="100%" fill="url(#dx-dots)"/></svg>
+  <svg class="dx-flash" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="60" fill="#F8F3E7"/><g fill="none" stroke="#1c211c" stroke-width="1.2" vector-effect="non-scaling-stroke"><polyline points="62,32 54,24 57,16 49,8 51,0"/><polyline points="62,32 71,25 68,15 78,9 80,0"/><polyline points="62,32 70,40 66,48 76,54 74,60"/><polyline points="62,32 53,39 56,47 46,53 48,60"/><polyline points="62,32 45,30 38,36 24,33 12,38 0,36"/><polyline points="62,32 80,34 88,29 100,31"/></g></svg>
+  <svg class="dx-sp" id="dx-sp" aria-hidden="true"></svg>
+  <div class="dx-inner">
+    <p class="dx-kicker">OFF THE CLOCK</p>
+    <h2 class="dx-title">If I were a jujutsu sorcerer,<br><em>I'd borrow from the strongest.</em></h2>
+    <div class="dx-mk">
+      <div class="dx-menu" id="dx-menu">
+        <span class="dx-hl" id="dx-hl" aria-hidden="true"></span>
+        <button class="dx-it" type="button" data-line="I see the whole system at once." data-tag="Architecture, debugging">Six Eyes</button>
+        <button class="dx-it" type="button" data-line="Nothing unvetted gets through." data-tag="CreditDelta guardrails">Infinity</button>
+        <button class="dx-it" type="button" data-line="I teach the next generation." data-tag="COMPSCI 666 TA">Teacher</button>
+        <button class="dx-it" type="button" data-line="Grounded plus guarded makes trustworthy." data-tag="My engineering approach">Hollow Purple</button>
+        <button class="dx-it" type="button" data-line="Inside my container, every rule is mine." data-tag="Docker, AWS ECS">Domain Expansion</button>
+      </div>
+      <div class="dx-stg" id="dx-stg" data-k="0">
+        <canvas class="dx-cv" id="dx-cv" aria-hidden="true"></canvas>
+        <span class="dx-cut" aria-hidden="true"></span>
+        <div class="dx-big" id="dx-big">Six Eyes</div>
+        <p class="dx-ln" id="dx-ln">I see the whole system at once.</p>
+        <span class="dx-tg" id="dx-tg">Architecture, debugging</span>
+        <div class="dx-vis" aria-hidden="true"><span class="dx-scan"></span><span class="dx-rep"></span><span class="dx-rep2"></span><span class="dx-ck"></span><span class="dx-rg"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="receipt-wrap" aria-label="Site colophon"><div class="receipt"><div class="receipt-h"><strong>COLOPHON NO. 01</strong><span>AMHERST, MA</span></div><ul><li><span>BUILT WITH</span><span>HTML, CSS, JS</span></li><li><span>HOSTED ON</span><span>GITHUB PAGES</span></li><li><span>TYPE</span><span>SERIF + MONO</span></li><li><span>MOTION</span><span>REDUCED-MOTION AWARE</span></li><li><span>CAFFEINE</span><span>ENOUGH</span></li></ul><div class="receipt-f"><span>THANK YOU FOR VISITING</span><span class="receipt-st" aria-hidden="true">NR</span></div></div></section>
+</main><footer><span>© <span id="year"></span> Nikshitha Rapolu</span><span>AI/ML · SEARCH · SOFTWARE</span><a href="#top">BACK TO TOP ↑</a></footer><dialog class="cmdk" id="cmdk" aria-label="Command palette"><div class="cmdk-hd"><span aria-hidden="true">&gt;_</span><input id="cmdk-in" type="text" placeholder="Type a command" autocomplete="off" aria-label="Type a command" aria-controls="cmdk-ls"><kbd>ESC</kbd></div><ul class="cmdk-ls" id="cmdk-ls" role="listbox"></ul></dialog><p class="cmdk-toast" id="cmdk-toast" role="status" aria-live="polite"></p><script src="script.js?v=45"></script></body></html>
