@@ -13,9 +13,9 @@
     }
   } catch {}
 </script>
-<link rel="stylesheet" href="./styles.css?v=90">
+<link rel="stylesheet" href="./styles.css?v=141">
 <link rel="stylesheet" href="./assets/swishy-embed.css?v=22">
-<link rel="stylesheet" href="./themes.css?v=5">
+<link rel="stylesheet" href="./themes.css?v=13">
 <script type="module" src="./assets/swishy-embed.js?v=17"></script>
 </head>
 <body>
@@ -37,17 +37,16 @@
   </button>
 </header>
 <main id="main">
+<div class="hero-screen">
 <section class="hero" id="top">
-  <div class="hero-aside reveal"><p class="micro">PROFILE </p><p>Software engineer<br>AI/ML practitioner<br>MS Computer Science</p><div class="coordinates">
-    <span class="location-globe" aria-hidden="true"><span></span></span>
-    <span>UMASS AMHERST</span>
-  </div></div>
+  <canvas id="hero-signal-canvas" class="hero-bg-canvas" aria-hidden="true"></canvas>
   <div class="hero-main reveal">
-    <p class="overline">I turn complex signals into</p>
-    <h1><span>useful,</span><br><em>trustworthy</em><br><span>systems.</span></h1>
-    <p class="hero-note">I build AI agents with guarded tool access, search systems that surface evidence, and the software behind them.</p>
+    <div class="hero-identity"><img class="hero-avatar" src="./assets/avatar.jpg" alt="Nikshitha Rapolu" width="54" height="54" hidden onload="this.hidden=false" onerror="this.remove()"><div><p class="overline">MS CS @ UMASS AMHERST · EX-S&amp;P GLOBAL</p></div></div>
+    <h1><span>Software, data pipelines,</span><br><span>and AI,</span><br><em>built for production.</em></h1>
+    <p class="hero-note">I build full-stack applications, automated test and data pipelines, search systems, and applied ML tools.</p>
     <div class="hero-links">
       <a href="#projects">View Projects</a>
+      <a href="mailto:nikshitharapolu@gmail.com">Email me</a>
       <a href="https://github.com/nikshitharapolu" target="_blank" rel="noreferrer">GitHub ↗</a>
     </div>
   </div>
@@ -61,41 +60,37 @@
     <div class="hello-strip" role="button" tabindex="0" title="Click for a Yo!" aria-label="Amherst status. Press to replay Luffy's Yo">
       <span class="peek-bubble" aria-hidden="true">Yo!</span>
       <div class="pt-item pt-status">
+        <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <strong id="amh-status">Say hi, I read every message.</strong>
         <span class="pt-time" id="amh-time">ET</span>
       </div>
     </div>
   </div>
-  <aside class="hero-signal" aria-label="Engineering focus">
-    <div class="signal-kicker"><span>ENGINEERING FOCUS</span><i>OPEN TO WORK</i></div>
-    <p class="signal-statement">Systems that are secure by design and grounded in evidence - not just accurate in a demo.</p>
-    <div class="signal-disciplines" aria-label="Areas of expertise">
-      <span>AI Safety &amp; Guardrails</span><span>Machine Learning</span><span>Information Retrieval &amp; NLP</span><span>Software Engineering</span>
+  <aside class="hero-signal dev-terminal-card" aria-label="About me">
+    <div class="dev-term-bar">
+      <div class="term-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <span class="term-filename">~/nikshitha/craft.py</span>
     </div>
-    <div class="signal-feature">
-      <small>ENGINEERING APPROACH</small>
-      <strong>Build · Validate · Secure · Deploy</strong>
-      <p>Models are the starting point. Systems that hold up in production are the goal.</p>
+    <pre class="term-code"><code><span class="k">def</span> <span class="fn">build_for_production</span>(spec, data):
+    <span class="k">assert</span> ci_suite.passes(spec)
+    clean = pipeline.validate(data)
+    <span class="k">if not</span> clean.has_evidence():
+        <span class="k">return</span> abstain_safely()
+    <span class="k">return</span> ship(clean, observable=<span class="k">True</span>)</code></pre>
+    <div class="term-footer">
+      <span><span class="p">$</span> off_clock --loop "Anime &amp; Music"</span>
+      <span class="term-kbd">Cmd+K</span>
     </div>
   </aside>
 </div>
 </section>
-<div class="capability-rail stack-dock" aria-label="Core technology stack">
-  <span class="stack-label">CORE STACK</span>
-  <div class="stack-items">
-    <span><img src="./assets/stack/python.svg" alt="" width="25" height="23">Python</span>
-    <span><img src="./assets/stack/pytorch.svg" alt="" width="25" height="23">PyTorch</span>
-    <span><img src="./assets/stack/apachespark.svg" alt="" width="25" height="23">PySpark</span>
-    <span><img src="./assets/stack/fastapi.svg" alt="" width="25" height="23">FastAPI</span>
-    <span><img src="./assets/stack/modelcontextprotocol.svg" alt="" width="25" height="23">MCP</span>
-    <span><img src="./assets/stack/docker.svg" alt="" width="25" height="23">Docker</span>
-  </div>
+<div class="ribbon-marquee" aria-label="Core technology stack"><div class="ribbon-track"><div class="ribbon-group"><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/python.svg" alt="" width="16" height="16" loading="lazy"></i>PYTHON</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/pytorch.svg" alt="" width="16" height="16" loading="lazy"></i>PYTORCH</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/apachespark.svg" alt="" width="16" height="16" loading="lazy"></i>PYSPARK</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/fastapi.svg" alt="" width="16" height="16" loading="lazy"></i>FASTAPI</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/postgresql.svg" alt="" width="16" height="16" loading="lazy"></i>POSTGRESQL</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/apacheairflow.svg" alt="" width="16" height="16" loading="lazy"></i>AIRFLOW</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/docker.svg" alt="" width="16" height="16" loading="lazy"></i>DOCKER</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/aws.svg" alt="" width="16" height="16" loading="lazy"></i>AWS</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/terraform.svg" alt="" width="16" height="16" loading="lazy"></i>TERRAFORM</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/react.svg" alt="" width="16" height="16" loading="lazy"></i>REACT</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/typescript.svg" alt="" width="16" height="16" loading="lazy"></i>TYPESCRIPT</span></div><div class="ribbon-group" aria-hidden="true"><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/python.svg" alt="" width="16" height="16" loading="lazy"></i>PYTHON</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/pytorch.svg" alt="" width="16" height="16" loading="lazy"></i>PYTORCH</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/apachespark.svg" alt="" width="16" height="16" loading="lazy"></i>PYSPARK</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/fastapi.svg" alt="" width="16" height="16" loading="lazy"></i>FASTAPI</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/postgresql.svg" alt="" width="16" height="16" loading="lazy"></i>POSTGRESQL</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/apacheairflow.svg" alt="" width="16" height="16" loading="lazy"></i>AIRFLOW</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/docker.svg" alt="" width="16" height="16" loading="lazy"></i>DOCKER</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/aws.svg" alt="" width="16" height="16" loading="lazy"></i>AWS</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/terraform.svg" alt="" width="16" height="16" loading="lazy"></i>TERRAFORM</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/react.svg" alt="" width="16" height="16" loading="lazy"></i>REACT</span><span class="tech-badge"><i class="logo-dot"><img src="./assets/logos/typescript.svg" alt="" width="16" height="16" loading="lazy"></i>TYPESCRIPT</span></div></div></div>
 </div>
 <section class="project-lab legacy-project-lab" id="projects-old" aria-hidden="true">
   <header class="section-title reveal"><p class="micro">01 / PROJECT INDEX</p><h2>Selected systems,<br><em>opened up.</em></h2><p>Choose a case file to inspect the problem, approach, evidence, and implementation.</p></header>
   <div class="case-browser reveal">
     <div class="case-tabs" role="tablist" aria-label="Project case files">
-      <button role="tab" aria-selected="true" aria-controls="case-creditdelta" id="tab-creditdelta"><b>01</b><span>CreditDelta<br><small>MCP Security · Finance</small></span><i>↗</i></button>
+      <button role="tab" aria-selected="true" aria-controls="case-creditdelta" id="tab-creditdelta"><b>01</b><span>CreditDelta<br><small>MCP Security </small></span><i>↗</i></button>
       <button role="tab" aria-selected="false" aria-controls="case-focusfeed" id="tab-focusfeed"><b>02</b><span>FocusFeed<br><small>RAG · Recommendations</small></span><i>↗</i></button>
       <button role="tab" aria-selected="false" aria-controls="case-f1" id="tab-f1"><b>03</b><span>F1 Race Analysis<br><small>Computer Vision</small></span><i>↗</i></button>
       <button role="tab" aria-selected="false" aria-controls="case-search" id="tab-search"><b>04</b><span>Hybrid Search<br><small>Information Retrieval</small></span><i>↗</i></button>
@@ -155,302 +150,130 @@
   </div>
 </section>
 -->
-<section class="projects-readable" id="projects">
-  <header class="readable-heading">
-    <p class="micro">PROJECTS</p>
-    <div>
-      <h2>Work that solves<br><em>real problems.</em></h2>
+<section class="projects-readable case-files-section" id="projects">
+  <header class="section-intro reveal">
+    <p class="micro">01 / SELECTED SYSTEMS</p>
+    <h2>Systems built, <em>tested, and shipped.</em></h2>
+  </header>
+  <div class="projects-scroll-layout"><nav class="projects-rail" aria-label="Projects"><a href="#proj-1" class="rail-link is-active" style="--rail-accent: var(--accent-primary);"><span class="rail-num">01</span><div class="rail-info"><strong>CreditDelta MCP</strong><span class="rail-sub">MCP Security · Finance</span></div></a><a href="#proj-2" class="rail-link" style="--rail-accent: var(--accent-sky);"><span class="rail-num">02</span><div class="rail-info"><strong>Hybrid Search RAG</strong><span class="rail-sub">BM25 + MiniLM Retrieval</span></div></a><a href="#proj-3" class="rail-link" style="--rail-accent: var(--accent-violet);"><span class="rail-num">03</span><div class="rail-info"><strong>FocusFeed</strong><span class="rail-sub">Local Qwen3 · Temporal</span></div></a><a href="#proj-4" class="rail-link" style="--rail-accent: var(--accent-amber);"><span class="rail-num">04</span><div class="rail-info"><strong>MedToolTox</strong><span class="rail-sub">Agent Injection Benchmark</span></div></a><a href="#proj-5" class="rail-link" style="--rail-accent: var(--accent-sky);"><span class="rail-num">05</span><div class="rail-info"><strong>F1 Race Vision</strong><span class="rail-sub">YOLOv8s + ByteTrack</span></div></a></nav><div class="projects-stack"><article class="case-row project-card-s reveal" id="proj-1"><div class="card-backdrop" style="--card-accent: var(--accent-roast);" aria-hidden="true"><svg class="backdrop-svg" viewBox="0 0 600 400" fill="none"><g transform="translate(-160 0)"><defs><pattern id="bg-grid-1" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="currentColor" stroke-width="0.75"/></pattern></defs><rect width="600" height="400" fill="url(#bg-grid-1)" opacity="0.22"/><circle cx="470" cy="110" r="90" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.38"/><circle cx="470" cy="110" r="145" stroke="currentColor" stroke-width="0.9" opacity="0.24"/><circle cx="470" cy="110" r="195" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 6" opacity="0.16"/></g></svg></div>
+    <div class="case-left">
+      <div class="case-meta"><span>MCP SECURITY</span><span class="status-tag">LIVE</span></div>
+      <div class="project-title-row"><div class="project-sticker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-roast)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4" stroke="var(--ok)"/></svg></div><h3>CreditDelta MCP Guardian</h3></div>
+      <p class="case-lead">Compare a public company&rsquo;s financials across reporting periods, trace the figures to original SEC filings, and download a report in the live Streamlit app.</p><div class="project-stack-icons"><span class="p-icon-pill"><img src="./assets/logos/python.svg" alt="" width="14" height="14" loading="lazy">Python</span><span class="p-icon-pill"><img src="./assets/logos/docker.svg" alt="" width="14" height="14" loading="lazy">Docker</span><span class="p-icon-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>MCP</span><span class="p-icon-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>Gemini / Groq</span><span class="p-icon-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>SQLite</span></div>
+      <ul class="case-bullets"><li><strong>Verified figures:</strong> Python retrieves SEC data and calculates the changes; Gemini or Groq drafts reports from those figures without doing the calculations.</li><li><strong>Guarded tool access:</strong> The MCP gateway checks requests before they run, requires human approval for sensitive actions, and records decisions in a redacted audit log.</li></ul>
+      <div class="case-links"><a class="btn-primary" href="https://creditdelta-mcp-guardian.streamlit.app/" target="_blank" rel="noreferrer">Live demo ↗</a><a class="btn-secondary" href="https://github.com/nikshitharapolu/creditdelta-mcp-guardian" target="_blank" rel="noreferrer">View source ↗</a></div>
+      <p class="field-note"><span class="field-note-tag">FIELD NOTE //</span>The model writes the report. Python does the maths. I trust only one of them with numbers.</p>
     </div>
-  </header>  
-  <div class="project-list">
-    <!-- <article class="project-card featured reveal" data-mark="CD">-->
-    <article class="project-card featured reveal project-reveal creditdelta-card" id="p-creditdelta" data-mark="CD">
-      <div class="project-number">01</div><div class="project-content">
-        <div class="project-labels"><span>MCP Security</span><span>Financial research</span><span>Live</span></div>
-        <h3>CreditDelta MCP Guardian</h3>
-        <p class="project-summary">
-        Compare a public company’s financials across reporting periods, trace
-        the figures to original SEC filings, and download a report in the live
-        Streamlit app. A separate terminal chat lets you run comparisons in
-        plain English.
-      </p>
-
-        <div class="case-file-details">
-          <section class="case-file-build">
-            <h4>How I built it</h4>
-            <ul>
-              <li>
-                <strong>Verified figures:</strong> Python retrieves SEC data and
-                <mark class="note-hl">calculates the changes</mark><sup class="note-star" aria-hidden="true">*</sup>. Gemini or Groq drafts reports from those
-                figures without doing the calculations.
-              </li>
-              <li>
-                <strong>Guarded tool access:</strong> The MCP gateway checks requests
-                before they run, requires human approval for sensitive actions, and
-                records decisions in a redacted audit log.
-              </li>
-              <li>
-                <strong>Standalone Mastra CLI:</strong> A terminal chat uses the same
-                MCP research tools and falls back to guided prompts when Gemini is unavailable.
-              </li>
-            </ul>
-          </section>
-          <section class="case-file-results">
-            <h4>Results</h4>
-            <dl>
-              <div><dt>30/30</dt><dd>Financial comparisons validated</dd></div>
-              <div><dt>1.00</dt><dd>Macro-F1 on 90 synthetic policy cases</dd></div>
-            </dl>
-          </section>
-        </div>
-
-        <p class="tech-line">
-          Python · MCP · Mastra · Node.js · Gemini · Groq · Streamlit · SEC EDGAR
-        </p>
-        <div class="project-links"><a class="pill orange" href="https://creditdelta-mcp-guardian.streamlit.app/" target="_blank" rel="noreferrer">Live demo ↗</a><a class="pill" href="https://github.com/nikshitharapolu/creditdelta-mcp-guardian" target="_blank" rel="noreferrer">View source ↗</a></div>
-        <p class="note-foot"><span aria-hidden="true">* </span>The model writes the report. Python does the maths. I trust only one of them with numbers.</p>
-      </div>
-    </article>
-    <article class="project-card featured reveal project-reveal" id="p-search" data-mark="IR">
-      <div class="project-number">02</div>
-
-      <div class="project-content">
-        <div class="project-labels">
-          <span>Information retrieval</span>
-          <span>Secure RAG</span>
-          <span>Live</span>
-        </div>
-
-        <h3>Hybrid Search &amp; Secure RAG Platform</h3>
-
-        <p class="project-summary">
-          Ask a research question to find relevant scientific papers. Search
-          OpenAlex, inspect ranked abstracts, and follow links to the original work.
-        </p>
-
-        <ul>
-          <li>
-            <strong>Hybrid retrieval:</strong> Combined BM25 and MiniLM to <mark class="note-hl">improve
-            SciFact Recall@10 by 6.09 percentage points</mark><sup class="note-star" aria-hidden="true">*</sup> over BM25 alone.
-          </li>
-          <li>
-            <strong>Guided evidence:</strong> LangGraph checks relevance, rewrites the
-            query at most once, and shows cited excerpts or abstains when evidence is
-            insufficient.
-          </li>
-          <li>
-            <strong>Index publishing:</strong> PySpark prepares the corpus, and
-            Airflow publishes a new index only after a smoke search passes. A failed
-            run left the previous index searchable.
-          </li>
-        </ul>
-
-        <div class="project-proof">
-          <span><strong>83.66%</strong> SciFact Recall@10</span>
-          <span><strong>19,978</strong> documents indexed locally</span>
-        </div>
-
-        <p class="tech-line">
-          Python · BM25 · MiniLM · PySpark · Airflow · LangGraph · OpenAlex · React
-        </p>
-
-        <div class="project-links">
-          <a
-            class="pill orange"
-            href="https://semantic-search-engine-nr.streamlit.app/"
-            target="_blank"
-            rel="noreferrer"
-          >Search demo ↗</a>
-          <a
-            class="pill"
-            href="https://github.com/nikshitharapolu/semantic-search-engine"
-            target="_blank"
-            rel="noreferrer"
-          >View source ↗</a>
-        </div>
-        <p class="note-foot"><span aria-hidden="true">* </span>Went from 77.6 to 83.7 Recall@10, the week I started trusting evals over vibes.</p>
-      </div>
-    </article>
-    <article class="project-card reveal project-reveal" id="p-focusfeed" data-mark="FF">
-      <div class="project-number">03</div><div class="project-content">
-        <div class="project-labels"><span>Personalized AI</span><span>Recommendation System</span></div><h3>FocusFeed</h3>
-        <p class="project-summary">
-          Turn a one-time Instagram activity export into a <mark class="note-hl">personalized news briefing</mark><sup class="note-star" aria-hidden="true">*</sup>
-          with source links. Feedback in the app helps rank future stories.
-        </p>
-
-        <ul>
-          <li>
-            <strong>Local summaries:</strong> Qwen3 runs through Ollama and summarizes
-            articles when full text is available. Otherwise, the app shows a labeled
-            feed preview.
-          </li>
-          <li>
-            <strong>Worker recovery:</strong> In a restart test, Temporal retried an
-            interrupted refresh and PostgreSQL stored exactly one digest.
-          </li>
-        </ul>
-
-        <p class="tech-line">
-          Python · FastAPI · PostgreSQL · Temporal · MiniLM · Qwen3 · Ollama · Docker Compose
-        </p>
-
-        <div class="project-links">
-          <a class="pill orange"
-             href="https://nikshitharapolu.github.io/focusfeed/"
-             target="_blank"
-             rel="noreferrer">Sample briefing ↗</a>
-          <a class="pill"
-             href="https://github.com/nikshitharapolu/focusfeed"
-             target="_blank"
-             rel="noreferrer">View source ↗</a>
-        </div>
-        <p class="note-foot"><span aria-hidden="true">* </span>The same story from three sources shows up once. Dedup was the unglamorous part.</p>
-      </div>
-    </article>
-    <article class="project-card reveal project-reveal" data-mark="MT">
-      <div class="project-number">04</div>
-
-      <div class="project-content">
-        <div class="project-labels">
-          <span>AI agent security</span>
-          <span>Team research</span>
-        </div>
-
-        <h3>MedToolTox</h3>
-
-        <p class="project-summary">
-          A graduate research project that benchmarks whether <mark class="note-hl">misleading tool
-          descriptions can cause AI agents to take unauthorized actions</mark><sup class="note-star" aria-hidden="true">*</sup> in a
-          simulated healthcare environment. No real patient data or live
-          clinical systems were used.
-        </p>
-
-        <ul>
-          <li>
-            <strong>Benchmark:</strong> Evaluated 12 models on task completion,
-            unauthorized actions, and potential harm grounded in synthetic
-            patient records.
-          </li>
-          <li>
-            <strong>Defense evaluation:</strong> An embedding-based screener
-            reduced attack success to 0–0.2% in the reported static tests.
-            Adaptive testing showed the defense was less reliable under
-            rewritten inputs.
-          </li>
-        </ul>
-
-        <div class="project-proof">
-          <span><strong>1,360</strong> labeled tool descriptions</span>
-          <span><strong>0.984 F1</strong> on a 262-example held-out split</span>
-        </div>
-
-        <p class="tech-line">
-          Python · Synthea · Text embeddings · Logistic regression
-        </p>
-
-        <p class="tech-line">Graduate course research · Manuscript in preparation</p>
-        <p class="note-foot"><span aria-hidden="true">* </span>12 models, 1,360 tool descriptions, one uncomfortable finding: a well-worded tool can talk an agent into things.</p>
-      </div>
-    </article>
-<article class="project-card featured reveal project-reveal" data-mark="F1">
-  <div class="project-number">05</div>
-
-  <div class="project-content">
-    <div class="f1-overview">
-      <div class="project-labels">
-        <span>Computer Vision</span>
-        <span>Video Analytics</span>
-      </div>
-
-      <h3>Vision-Based Formula 1 Race Analysis</h3>
-      <p class="project-summary">
-        Detects cars and race events in Formula 1 footage and <mark class="note-hl">turns them
-        into race commentary</mark><sup class="note-star" aria-hidden="true">*</sup>.
-      </p>
-      <p class="tech-line">Python · PyTorch · YOLOv8 · ByteTrack · NLG</p>
-
-      <div class="project-links">
-        <a class="pill orange"
-           href="https://www.dropbox.com/scl/fo/x71idgrj137c665m3c3g6/ACdiEJdDxFWbHop97bkO0Pg?rlkey=fytodes2nm2145owsg5qlu766&amp;st=skuh1m0k&amp;dl=0"
-           target="_blank" rel="noopener noreferrer">Demo output ↗</a>
-        <a class="pill"
-           href="https://github.com/nikshitharapolu/vision-based-f1-race-analysis"
-           target="_blank" rel="noopener noreferrer">View source ↗</a>
-      </div>
+    <div class="case-right"><div class="artifact-preview" aria-hidden="true"><div class="dim"># illustrative trace</div><div><span class="gold">$</span> creditdelta compare --company &lt;ticker&gt;</div><div><span class="ok">[ALLOW]</span> fetch SEC facts → figures traced to filings</div><div><span class="deny">[BLOCK]</span> write_local_file → default-deny policy</div><div><span class="gold">[HOLD]</span> sensitive action → awaiting human approval</div></div>
+      <div class="benchmark-card" style="--chart-accent: var(--accent-roast);"><div class="bench-header"><span>EVALUATION // MY OWN REGRESSION SUITE</span><span class="bench-tag">NOT EXTERNAL</span></div><div class="bench-row"><div class="bench-labels"><span>Policy guardrail, 90 synthetic cases</span><strong>1.00 macro-F1</strong></div><div class="bench-track"><div class="bench-fill is-verified" data-width="100%"></div></div></div><div class="bench-row"><div class="bench-labels"><span>SEC period comparisons</span><strong>30 / 30 validated</strong></div><div class="bench-track"><div class="bench-fill" data-width="100%"></div></div></div></div>
+      <div class="metric-pair"><div class="metric-card"><strong>30/30</strong><span>Financial comparisons validated</span></div><div class="metric-card"><strong>1.00</strong><span>Macro-F1, my own 90 synthetic policy cases</span></div></div>
     </div>
-
-    <div class="f1-performance">
-      <h4>Model performance</h4>
-      <ul>
-        <li>Fine-tuned YOLOv8s for detection and used ByteTrack to keep car identities consistent across frames.</li>
-      </ul>
-      <div class="project-proof">
-        <span><strong>11,058</strong> labeled images</span>
-        <span><strong>21</strong> classes</span>
-        <span><strong>0.8386</strong> mAP@0.5</span>
-      </div>
+  </article>
+<article class="case-row project-card-s reveal" id="proj-2"><div class="card-backdrop" style="--card-accent: var(--accent-sky);" aria-hidden="true"><svg class="backdrop-svg" viewBox="0 0 600 400" fill="none"><g transform="translate(-160 0)"><circle cx="420" cy="120" r="105" stroke="currentColor" stroke-width="1.1" opacity="0.32"/><circle cx="495" cy="120" r="105" stroke="currentColor" stroke-width="1.1" stroke-dasharray="5 4" opacity="0.32"/><circle cx="458" cy="120" r="6" fill="currentColor" opacity="0.45"/><line x1="310" y1="120" x2="600" y2="120" stroke="currentColor" stroke-width="0.75" opacity="0.22"/><line x1="458" y1="0" x2="458" y2="270" stroke="currentColor" stroke-width="0.75" opacity="0.22"/></g></svg></div>
+    <div class="case-left">
+      <div class="case-meta"><span>INFORMATION RETRIEVAL</span><span class="status-tag">LIVE</span></div>
+      <div class="project-title-row"><div class="project-sticker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-roast)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21" stroke="var(--ok)" stroke-width="2.5"/><circle cx="10.5" cy="10.5" r="2" fill="var(--accent-roast)"/></svg></div><h3>Hybrid Search &amp; Secure RAG Platform</h3></div>
+      <p class="case-lead">Ask a research question to find relevant scientific papers. Search OpenAlex, inspect ranked abstracts, and follow links to the original work.</p><div class="project-stack-icons"><span class="p-icon-pill"><img src="./assets/logos/python.svg" alt="" width="14" height="14" loading="lazy">Python</span><span class="p-icon-pill"><img src="./assets/logos/fastapi.svg" alt="" width="14" height="14" loading="lazy">FastAPI</span><span class="p-icon-pill"><img src="./assets/logos/react.svg" alt="" width="14" height="14" loading="lazy">React</span><span class="p-icon-pill"><img src="./assets/logos/typescript.svg" alt="" width="14" height="14" loading="lazy">TypeScript</span><span class="p-icon-pill"><img src="./assets/logos/apachespark.svg" alt="" width="14" height="14" loading="lazy">PySpark</span><span class="p-icon-pill"><img src="./assets/logos/apacheairflow.svg" alt="" width="14" height="14" loading="lazy">Airflow</span><span class="p-icon-pill"><img src="./assets/logos/docker.svg" alt="" width="14" height="14" loading="lazy">Docker</span><span class="p-icon-pill"><img src="./assets/logos/aws.svg" alt="" width="14" height="14" loading="lazy">AWS</span><span class="p-icon-pill"><img src="./assets/logos/terraform.svg" alt="" width="14" height="14" loading="lazy">Terraform</span></div>
+      <ul class="case-bullets"><li><strong>Hybrid retrieval:</strong> Combined BM25 and MiniLM to improve SciFact Recall@10 by 6.09 percentage points over BM25 alone.</li><li><strong>Guided evidence:</strong> LangGraph checks relevance, rewrites the query at most once, and shows cited excerpts or abstains when evidence is insufficient.</li></ul>
+      <div class="case-links"><a class="btn-primary" href="https://semantic-search-engine-nr.streamlit.app/" target="_blank" rel="noreferrer">Search demo ↗</a><a class="btn-secondary" href="https://github.com/nikshitharapolu/semantic-search-engine" target="_blank" rel="noreferrer">View source ↗</a></div>
+      <p class="field-note"><span class="field-note-tag">FIELD NOTE //</span>Went from 77.6 to 83.7 Recall@10, the week I started trusting evals over vibes.</p>
     </div>
-    <p class="note-foot"><span aria-hidden="true">* </span>Lights out, boxes drawn, commentary on.</p>
+    <div class="case-right"><div class="artifact-preview" aria-hidden="true"><div class="dim"># illustrative trace</div><div><span class="gold">$</span> search "research question"</div><div><span class="ok">[HYBRID]</span> BM25 + MiniLM, 0.4 weight → ranked abstracts</div><div><span class="ok">[GATE]</span> relevant → cited excerpts</div><div><span class="deny">[GATE]</span> weak evidence → abstain</div></div>
+      <div class="benchmark-card" style="--chart-accent: var(--accent-sky);"><div class="bench-header"><span>BENCHMARK // SCIFACT RETRIEVAL (RECALL@10)</span><span class="bench-tag">+9.7% NDCG@10</span></div><div class="bench-row"><div class="bench-labels"><span>Baseline retrieval</span><strong>77.6%</strong></div><div class="bench-track"><div class="bench-fill is-baseline" data-width="77.6%"></div></div></div><div class="bench-row"><div class="bench-labels"><span>Tuned hybrid (0.4 weight)</span><strong>83.7% (+6.1 pts)</strong></div><div class="bench-track"><div class="bench-fill" data-width="83.7%"></div></div></div></div>
+      <div class="metric-pair"><div class="metric-card"><strong>83.66%</strong><span>SciFact Recall@10</span></div><div class="metric-card"><strong>19,978</strong><span>Documents indexed locally</span></div></div>
+    </div>
+  </article>
+<article class="case-row project-card-s reveal" id="proj-3"><div class="card-backdrop" style="--card-accent: var(--accent-violet);" aria-hidden="true"><svg class="backdrop-svg" viewBox="0 0 800 420" fill="none"><line x1="340" y1="20" x2="340" y2="400" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 5"/><line x1="460" y1="20" x2="460" y2="400" stroke="currentColor" stroke-width="0.9"/><line x1="580" y1="20" x2="580" y2="400" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 5"/><line x1="260" y1="110" x2="720" y2="110" stroke="currentColor" stroke-width="0.85"/><line x1="260" y1="210" x2="720" y2="210" stroke="currentColor" stroke-width="0.85"/><line x1="260" y1="310" x2="720" y2="310" stroke="currentColor" stroke-width="0.85"/><circle cx="460" cy="210" r="65" stroke="currentColor" stroke-width="1.1"/><circle cx="460" cy="210" r="120" stroke="currentColor" stroke-width="0.9" stroke-dasharray="6 4"/><circle cx="460" cy="210" r="175" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 6"/></svg></div>
+    <div class="case-left">
+      <div class="case-meta"><span>PERSONALIZED AI</span></div>
+      <div class="project-title-row"><div class="project-sticker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-roast)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8" stroke="var(--ok)"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg></div><h3>FocusFeed</h3></div>
+      <p class="case-lead">Turn a one-time Instagram activity export into a personalized news briefing with source links. Feedback in the app helps rank future stories.</p><div class="project-stack-icons"><span class="p-icon-pill"><img src="./assets/logos/python.svg" alt="" width="14" height="14" loading="lazy">Python</span><span class="p-icon-pill"><img src="./assets/logos/fastapi.svg" alt="" width="14" height="14" loading="lazy">FastAPI</span><span class="p-icon-pill"><img src="./assets/logos/postgresql.svg" alt="" width="14" height="14" loading="lazy">PostgreSQL</span><span class="p-icon-pill"><img src="./assets/logos/docker.svg" alt="" width="14" height="14" loading="lazy">Docker</span><span class="p-icon-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>Temporal</span><span class="p-icon-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>Qwen3</span></div>
+      <ul class="case-bullets"><li><strong>Local summaries:</strong> Qwen3 runs through Ollama and summarizes articles when full text is available. Otherwise, the app shows a labeled feed preview.</li><li><strong>Worker recovery:</strong> In a restart test, Temporal retried an interrupted refresh and PostgreSQL stored exactly one digest.</li></ul>
+      <div class="case-links"><a class="btn-primary" href="https://nikshitharapolu.github.io/focusfeed/" target="_blank" rel="noreferrer">Sample briefing ↗</a><a class="btn-secondary" href="https://github.com/nikshitharapolu/focusfeed" target="_blank" rel="noreferrer">View source ↗</a></div>
+      <p class="field-note"><span class="field-note-tag">FIELD NOTE //</span>The same story from three sources shows up once. Dedup was the unglamorous part.</p>
+    </div>
+    <div class="case-right"><div class="artifact-preview" aria-hidden="true"><div class="dim"># illustrative trace</div><div><span class="gold">$</span> focusfeed refresh</div><div><span class="ok">[PROFILE]</span> Instagram export → MiniLM interests</div><div><span class="ok">[DEDUP]</span> one story from 3 sources → 1 item</div><div><span class="gold">[TEMPORAL]</span> worker restart → 1 digest saved</div></div>
+      <div class="benchmark-card" style="--chart-accent: var(--accent-violet);"><div class="bench-header"><span>FINE-TUNING // QWEN3-0.6B VALID JSON</span><span class="bench-tag">FORMAT COMPLIANCE</span></div><div class="bench-row"><div class="bench-labels"><span>Base Qwen3-0.6B</span><strong>1 / 10 valid</strong></div><div class="bench-track"><div class="bench-fill is-baseline" data-width="10%"></div></div></div><div class="bench-row"><div class="bench-labels"><span>With LoRA adapter</span><strong>10 / 10 valid</strong></div><div class="bench-track"><div class="bench-fill" data-width="100%"></div></div></div></div>
+      <div class="metric-pair"><div class="metric-card"><strong>3 sources</strong><span>GDELT, Google News and Hacker News, deduplicated</span></div><div class="metric-card"><strong>10/10</strong><span>Valid JSON after LoRA (Qwen3-0.6B)</span></div></div>
+    </div>
+  </article>
+<article class="case-row project-card-s reveal" id="proj-4"><div class="card-backdrop" style="--card-accent: var(--accent-amber);" aria-hidden="true"><svg class="backdrop-svg" viewBox="0 0 600 400" fill="none"><g transform="translate(-160 0)"><polygon points="470,40 535,78 535,152 470,190 405,152 405,78" stroke="currentColor" stroke-width="1.2" opacity="0.34"/><polygon points="470,68 512,92 512,138 470,162 428,138 428,92" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.26"/><line x1="330" y1="115" x2="590" y2="115" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 5" opacity="0.28"/></g></svg></div>
+    <div class="case-left">
+      <div class="case-meta"><span>AI AGENT SECURITY</span><span class="status-tag">TEAM RESEARCH</span></div>
+      <div class="project-title-row"><div class="project-sticker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-roast)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><path d="M12 8v8M8 12h8" stroke="var(--deny)" stroke-width="2.2"/></svg></div><h3>MedToolTox</h3></div>
+      <p class="case-lead">A graduate research project that benchmarks whether misleading tool descriptions can cause AI agents to take unauthorized actions in a simulated healthcare environment. No real patient data or live clinical systems were used.</p><div class="project-stack-icons"><span class="p-icon-pill"><img src="./assets/logos/python.svg" alt="" width="14" height="14" loading="lazy">Python</span><span class="p-icon-pill"><img src="./assets/logos/scikitlearn.svg" alt="" width="14" height="14" loading="lazy">scikit-learn</span><span class="p-icon-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5L11 15.5M16 7.5L13 15.5M8.5 6h7"/></svg>Sentence Transformers</span></div>
+      <ul class="case-bullets"><li><strong>Benchmark:</strong> Evaluated 12 models on task completion, unauthorized actions, and potential harm grounded in synthetic patient records.</li><li><strong>Defense evaluation:</strong> An embedding-based screener reduced attack success to 0&ndash;0.2% in the reported static tests. Adaptive testing showed the defense was less reliable under rewritten inputs.</li></ul>
+      <p class="case-links case-status">Graduate course research · Manuscript in preparation</p>
+      <p class="field-note"><span class="field-note-tag">FIELD NOTE //</span>12 models, 1,360 tool descriptions, one uncomfortable finding: a well-worded tool can talk an agent into things.</p>
+    </div>
+    <div class="case-right"><div class="artifact-preview" aria-hidden="true"><div class="dim"># illustrative trace</div><div><span class="gold">$</span> medtooltox screen --tool description.txt</div><div><span class="ok">[CLEAN]</span> description passes to the agent</div><div><span class="deny">[FLAG]</span> injection suspected → replaced with clean version</div></div>
+      <div class="benchmark-card" style="--chart-accent: var(--accent-amber);"><div class="bench-header"><span>BENCHMARK // TOOL INJECTION DEFENSE (1,360 TOOLS)</span><span class="bench-tag">12 MODELS AUDITED</span></div><div class="bench-row"><div class="bench-labels"><span>LogReg + embedding screener</span><strong>0.984 F1</strong></div><div class="bench-track"><div class="bench-fill" data-width="98.4%"></div></div></div><div class="bench-row"><div class="bench-labels"><span>Attack success rate with the guard</span><strong>0–0.2% ASR</strong></div><div class="bench-track"><div class="bench-fill is-verified tiny" data-width="0.2%"></div></div></div></div>
+      <div class="metric-pair"><div class="metric-card"><strong>0.984</strong><span>F1 on a 262-example held-out split</span></div><div class="metric-card"><strong>+39.4 pts</strong><span>Max attack-success rise with reasoning</span></div></div>
+    </div>
+  </article>
+<article class="case-row project-card-s reveal" id="proj-5"><div class="card-backdrop" style="--card-accent: var(--accent-sky);" aria-hidden="true"><svg class="backdrop-svg" viewBox="0 0 800 420" fill="none"><path d="M220 130 C340 130, 410 95, 740 95" stroke="currentColor" stroke-width="1"/><path d="M220 165 C350 165, 420 135, 740 135" stroke="currentColor" stroke-width="1.1" stroke-dasharray="8 4"/><path d="M220 200 C360 200, 430 185, 740 185" stroke="currentColor" stroke-width="1"/><path d="M220 235 C350 235, 420 245, 740 245" stroke="currentColor" stroke-width="1.1" stroke-dasharray="5 5"/><path d="M220 270 C340 270, 410 295, 740 295" stroke="currentColor" stroke-width="1"/><path d="M370 115 H350 V135" stroke="currentColor" stroke-width="1.4"/><path d="M550 115 H570 V135" stroke="currentColor" stroke-width="1.4"/><path d="M370 275 H350 V255" stroke="currentColor" stroke-width="1.4"/><path d="M550 275 H570 V255" stroke="currentColor" stroke-width="1.4"/><circle cx="460" cy="195" r="28" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="442" y1="195" x2="478" y2="195" stroke="currentColor" stroke-width="0.9"/><line x1="460" y1="177" x2="460" y2="213" stroke="currentColor" stroke-width="0.9"/></svg></div>
+    <div class="case-left">
+      <div class="case-meta"><span>COMPUTER VISION</span></div>
+      <div class="project-title-row"><div class="project-sticker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-roast)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div><h3>Vision-Based Formula 1 Race Analysis</h3></div>
+      <p class="case-lead">Detects cars and race events in Formula 1 footage and turns them into race commentary.</p><div class="project-stack-icons"><span class="p-icon-pill"><img src="./assets/logos/pytorch.svg" alt="" width="14" height="14" loading="lazy">PyTorch</span><span class="p-icon-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>YOLOv8s</span><span class="p-icon-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="17" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="19" cy="5" r="2"/><path d="M6.6 15.6l4-4M13.5 8.8l4-2.6" stroke-dasharray="2 2"/></svg>ByteTrack</span></div>
+      <ul class="case-bullets"><li><strong>Detection:</strong> Fine-tuned YOLOv8s to detect cars and race events.</li><li><strong>Tracking:</strong> Used ByteTrack to keep car identities consistent across frames.</li></ul>
+      <div class="case-links"><a class="btn-primary" href="https://www.dropbox.com/scl/fo/x71idgrj137c665m3c3g6/ACdiEJdDxFWbHop97bkO0Pg?rlkey=fytodes2nm2145owsg5qlu766&amp;st=skuh1m0k&amp;dl=0" target="_blank" rel="noreferrer">Demo output ↗</a><a class="btn-secondary" href="https://github.com/nikshitharapolu/vision-based-f1-race-analysis" target="_blank" rel="noreferrer">View source ↗</a></div>
+      <p class="field-note"><span class="field-note-tag">FIELD NOTE //</span>Lights out, boxes drawn, commentary on.</p>
+    </div>
+    <div class="case-right"><div class="artifact-preview" aria-hidden="true"><div class="dim"># illustrative trace</div><div><span class="gold">$</span> f1-analyze race.mp4</div><div><span class="ok">[DETECT]</span> YOLOv8s → cars + race events</div><div><span class="ok">[TRACK]</span> ByteTrack → stable car IDs</div><div><span class="gold">[TEXT]</span> events → race commentary</div></div>
+      <div class="benchmark-card" style="--chart-accent: var(--accent-sky);"><div class="bench-header"><span>DETECTION // YOLOV8S MULTI-CLASS</span><span class="bench-tag">21 RACE CLASSES</span></div><div class="bench-row"><div class="bench-labels"><span>Validation mAP@0.5</span><strong>0.8386</strong></div><div class="bench-track"><div class="bench-fill" data-width="83.86%"></div></div></div><div class="bench-row"><div class="bench-labels"><span>Labeled images in the dataset</span><strong>11,058</strong></div></div></div>
+      <div class="metric-pair"><div class="metric-card"><strong>0.8386</strong><span>mAP@0.5 across 21 classes</span></div><div class="metric-card"><strong>11,058</strong><span>Labeled images</span></div></div>
+    </div>
+  </article></div></div>
+</section>
+<section class="exp-editorial exp-clean" id="experience">
+  <div class="exp-top-row reveal">
+    <div><p class="micro">02 / EXPERIENCE</p><h2>Experience &amp; <em>teaching.</em></h2></div>
+    <p class="exp-summary">Full-stack and test-automation work at S&amp;P Global Ratings, alongside graduate cryptography teaching at UMass Amherst.</p>
+  </div>
+  <div class="career-timeline">
+    <article class="career-card reveal" style="--role-accent: var(--accent-roast);">
+      <div class="timeline-marker" aria-hidden="true"></div>
+      <div class="role-backdrop" aria-hidden="true"><svg viewBox="0 0 600 260" fill="none"><path d="M360 210 L410 175 L460 185 L520 120 L580 90" stroke="currentColor" stroke-width="1.5" opacity="0.35"/><circle cx="520" cy="120" r="4" fill="currentColor" opacity="0.5"/><circle cx="580" cy="90" r="4" fill="currentColor" opacity="0.5"/><rect x="350" y="50" width="230" height="170" rx="8" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.22"/></svg></div>
+      <div class="career-left">
+        <div class="career-top-meta"><div class="co-badge co-sp"><span class="co-sp-bar"></span><strong>S&amp;P Global</strong></div><span class="career-date">JUN 2023 &mdash; JAN 2025 &middot; HYDERABAD</span></div>
+        <h3>Software Engineer <span class="role-team">&middot; S&amp;P Global Ratings, Ratings360</span></h3>
+        <div class="career-pills"><span>React</span><span>TypeScript</span><span>Java</span><span>Oracle</span><span>Python</span><span>Selenium</span><span>Azure DevOps</span></div>
+        <ul class="career-bullets">
+          <li><strong>Feature delivery:</strong> Implemented parts of a new feature across the React/TypeScript UI, REST API and Oracle database, and contributed Java and JavaScript fixes with code reviews.</li>
+          <li><strong>Pipeline debugging:</strong> Worked with other teams to trace incorrect data through the UI, API and database, and corrected the SQL behind a Spark/Kafka pipeline issue.</li>
+          <li><strong>Automation:</strong> Built Python tools that replaced manual database-to-API comparisons, and cut regression testing time with Python, Selenium and pytest in Azure DevOps CI/CD.</li>
+        </ul>
       </div>
-</article>
+      <div class="career-right">
+        <div class="stat-tile"><strong>&gt;65%</strong><span>Regression testing time cut with Python, Selenium and pytest in CI/CD</span></div>
+        <div class="stat-tile"><strong>End-to-end</strong><span>Debugging across UI, API, database and Spark/Kafka</span></div>
+      </div>
+    </article>
+    <article class="career-card reveal" style="--role-accent: var(--accent-violet);">
+      <div class="timeline-marker is-current" aria-hidden="true"></div>
+      <div class="role-backdrop" aria-hidden="true"><svg viewBox="0 0 600 260" fill="none"><polygon points="480,45 545,82 545,158 480,195 415,158 415,82" stroke="currentColor" stroke-width="1.2" opacity="0.3"/><circle cx="480" cy="120" r="34" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.35"/></svg></div>
+      <div class="career-left">
+        <div class="career-top-meta"><div class="co-badge co-umass"><span class="co-umass-seal">M</span><strong>UMass Amherst</strong></div><span class="career-date is-live">CURRENT &middot; AMHERST, MA</span></div>
+        <h3>Graduate Teaching Assistant <span class="role-team">&middot; Cryptography</span></h3>
+        <div class="career-pills"><span>Cryptography</span><span>Proofs by reduction</span><span>Blockciphers</span><span>MACs</span><span>Public-key encryption</span></div>
+        <ul class="career-bullets">
+          <li><strong>Sections &amp; office hours:</strong> Teach sections and hold office hours covering formal security definitions and proofs by reduction.</li>
+          <li><strong>Grading &amp; problem sets:</strong> Grade with structured feedback and help write problem sets on blockciphers, message authentication codes, authenticated encryption and public-key encryption.</li>
+        </ul>
+      </div>
+      <div class="career-right">
+        <div class="stat-tile"><strong>~60</strong><span>Graduate students in the cryptography course</span></div>
+      </div>
+    </article>
   </div>
 </section>
-<section class="experience" id="experience">
-  <div class="section-title reveal">
-    <p class="micro">EXPERIENCE</p>
-    <h2>Building and improving<br><em>Ratings360.</em></h2>
-  </div>
 
-  <div class="experience-record reveal">
-    <div class="record-no"></div>
-
-    <div>
-      <p class="micro">JUN 2023 — JAN 2025</p>
-      <h3>Software Engineer</h3>
-      <p class="company">S&amp;P Global Ratings · Hyderabad, India</p>
-      <p class="experience-summary">
-        Contributed features and fixes to Ratings360, S&amp;P Global Ratings’
-        customer-facing ratings platform, working alongside developers in a
-        software engineering role focused on QA and test engineering.
-      </p>
-    </div>
-
-    <div class="record-copy">
-      <ul>
-        <li>
-          <strong>Feature development:</strong> Implemented parts of a new
-          feature across the React/TypeScript UI, REST API, and Oracle database.
-          Contributed fixes in Java and JavaScript services and participated in
-          code reviews.
-        </li>
-        <li>
-          <strong>Cross-stack debugging:</strong> Worked with other teams to
-          trace incorrect data through the UI, API, and database. Diagnosed a
-          Spark/Kafka pipeline issue and corrected the underlying SQL.
-        </li>
-        <li>
-          <strong>Internal tooling:</strong> Built Python tools that replaced
-          manual database-to-API comparisons and generated test data.
-        </li>
-        <li>
-          <strong>Release automation:</strong> Cut regression testing time by
-          <strong>over 65%</strong> with Python, Selenium, and pytest in Azure
-          DevOps CI/CD. Supported the Ratings360 migration and caught a data
-          placement defect during user acceptance testing.
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
 <section class="research-publication" id="publication">
   <div class="section-title reveal">
     <p class="micro">RESEARCH / PUBLICATION</p>
 
-    <h2>
-      Research with<br>
-      <em>real-world impact.</em>
-    </h2>
+    <h2>Published computer<br><em>vision research.</em></h2>
   </div>
 
   <article class="research-paper reveal">
@@ -539,9 +362,9 @@
     </div>
   </article>
 </section>
-<section class="profile" id="about"><div class="profile-intro reveal"><p class="micro">TECHNICAL EXPERTISE</p><h2>I don't just train models - I ship them.</h2><p>A working model in a notebook isn't the finish line. Security, testing, and deployment are where I spend most of my time - that's what turns a model into something people can trust.</p></div><div class="profile-grid reveal"><article><span>01</span><h3>AI / ML</h3><p>PyTorch · LLMs · Transformers · Neural Networks · Computer Vision (YOLOv8)</p></article><article><span>02</span><h3>IR / NLP</h3><p>BM25 · Dense Retrieval · Hybrid Search · Sentence Transformers · Semantic Search · RAG · MCP</p></article><article><span>03</span><h3>Systems</h3><p>Python · Java · C · SQL · JavaScript · Data Structures &amp; Algorithms · REST APIs · OOP · Distributed Systems · Automated Testing · CI/CD · Git · Linux · Docker</p></article><article><span>04</span><h3>Data / Web</h3><p>PostgreSQL · MySQL · Oracle · ETL · Database Design · Query Optimization · React · Node.js · Express · FastAPI · HTML/CSS · PHP · Streamlit · Selenium · Databricks · Azure DevOps</p></article></div></section>
+<section class="profile" id="about"><div class="skills-header-split reveal"><div><p class="micro">TECHNICAL EXPERTISE</p><h2>From notebook prototype to production.</h2></div><p>A working model in a notebook isn't the finish line. Security, testing, and deployment are where I spend most of my time - that's what turns a model into something people can trust.</p></div><div class="stack-visual-grid reveal"><div class="pipeline-viz-panel"><span class="arch-label">HOW THE STACK FITS</span><svg viewBox="0 0 300 284" class="pipe-svg" role="img" aria-label="Four-layer system architecture from core and cloud up to agents and retrieval"><line x1="150" y1="36" x2="150" y2="248" stroke="var(--edge)" stroke-width="2" stroke-dasharray="4 4"/><circle class="viz-packet" r="4" fill="var(--accent-roast)"><animateMotion dur="3.2s" repeatCount="indefinite" path="M150,248 L150,36"/></circle><g class="viz-node is-lit" data-layer="4"><rect x="30" y="20" width="240" height="44" rx="8"/><text class="vt" x="150" y="40" text-anchor="middle">L4 // AGENTS &amp; RETRIEVAL</text><text class="vs" x="150" y="54" text-anchor="middle">BM25 · LangGraph · MCP guard</text></g><g class="viz-node" data-layer="3"><rect x="30" y="86" width="240" height="44" rx="8"/><text class="vt" x="150" y="106" text-anchor="middle">L3 // MODELS &amp; VISION</text><text class="vs" x="150" y="120" text-anchor="middle">PyTorch · Qwen3 LoRA · YOLOv8</text></g><g class="viz-node" data-layer="2"><rect x="30" y="152" width="240" height="44" rx="8"/><text class="vt" x="150" y="172" text-anchor="middle">L2 // APIS &amp; PIPELINES</text><text class="vs" x="150" y="186" text-anchor="middle">FastAPI · PySpark · Airflow · Temporal</text></g><g class="viz-node" data-layer="1"><rect x="30" y="218" width="240" height="44" rx="8"/><text class="vt" x="150" y="238" text-anchor="middle">L1 // CORE &amp; CLOUD</text><text class="vs" x="150" y="252" text-anchor="middle">Python · PostgreSQL · Docker · AWS</text></g></svg></div><div class="stack-tiers"><div class="tier-row" data-layer="4" style="--tier-color: var(--accent-sky);"><div class="tier-label"><span>LAYER 04</span><strong>Agents &amp; Retrieval</strong></div><div class="tier-chips"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>BM25 &amp; Hybrid Search</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 8l8 8"/></svg>Dense Retrieval</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="12" cy="6" r="2.5"/><circle cx="18" cy="16" r="2.5"/><path d="M7.5 16l3-8M13.5 7.5l3 6.5"/></svg>Sentence Transformers</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>RAG</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 11L16.5 7M7.5 13L16.5 17"/></svg>LangGraph</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>MCP</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="3"/></svg>Ollama</span></div></div><div class="tier-row" data-layer="3" style="--tier-color: var(--accent-violet);"><div class="tier-label"><span>LAYER 03</span><strong>Models &amp; Vision</strong></div><div class="tier-chips"><span><img src="./assets/logos/pytorch.svg" alt="" width="14" height="14" loading="lazy">PyTorch</span><span><img src="./assets/logos/scikitlearn.svg" alt="" width="14" height="14" loading="lazy">scikit-learn</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>LLMs &amp; LoRA</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="3"/></svg>Computer Vision (YOLOv8)</span></div></div><div class="tier-row" data-layer="2" style="--tier-color: var(--accent-amber);"><div class="tier-label"><span>LAYER 02</span><strong>APIs &amp; Pipelines</strong></div><div class="tier-chips"><span><img src="./assets/logos/fastapi.svg" alt="" width="14" height="14" loading="lazy">FastAPI</span><span><img src="./assets/logos/react.svg" alt="" width="14" height="14" loading="lazy">React</span><span><img src="./assets/logos/nodejs.svg" alt="" width="14" height="14" loading="lazy">Node.js</span><span><img src="./assets/logos/apachespark.svg" alt="" width="14" height="14" loading="lazy">PySpark</span><span><img src="./assets/logos/apacheairflow.svg" alt="" width="14" height="14" loading="lazy">Airflow</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>Temporal</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Databricks</span></div></div><div class="tier-row" data-layer="1" style="--tier-color: var(--accent-primary);"><div class="tier-label"><span>LAYER 01</span><strong>Core &amp; Cloud</strong></div><div class="tier-chips"><span><img src="./assets/logos/python.svg" alt="" width="14" height="14" loading="lazy">Python</span><span><img src="./assets/logos/java.svg" alt="" width="14" height="14" loading="lazy">Java</span><span><img src="./assets/logos/c.svg" alt="" width="14" height="14" loading="lazy">C</span><span><img src="./assets/logos/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript</span><span><img src="./assets/logos/typescript.svg" alt="" width="14" height="14" loading="lazy">TypeScript</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>SQL</span><span><img src="./assets/logos/postgresql.svg" alt="" width="14" height="14" loading="lazy">PostgreSQL</span><span><img src="./assets/logos/oracle.svg" alt="" width="14" height="14" loading="lazy">Oracle</span><span><img src="./assets/logos/docker.svg" alt="" width="14" height="14" loading="lazy">Docker</span><span><img src="./assets/logos/linux.svg" alt="" width="14" height="14" loading="lazy">Linux</span><span><img src="./assets/logos/git.svg" alt="" width="14" height="14" loading="lazy">Git</span><span><img src="./assets/logos/aws.svg" alt="" width="14" height="14" loading="lazy">AWS</span><span><img src="./assets/logos/terraform.svg" alt="" width="14" height="14" loading="lazy">Terraform</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg>CI/CD</span><span><img src="./assets/logos/selenium.svg" alt="" width="14" height="14" loading="lazy">Selenium</span></div></div></div></div></section>
 <section class="education" id="education"><p class="micro">EDUCATION</p><div class="degree reveal"><div><span>JAN 2025 — DEC 2026</span><h3>University of Massachusetts Amherst</h3><p>MS in Computer Science</p><p class="coursework">Machine Learning · Neural Networks · Trustworthy and Responsible AI · NLP · Database Systems · Software Engineering · Information Retrieval · Statistics · Data Science Fundamentals</p></div><strong>3.96<small>GPA</small></strong></div><div class="degree reveal"><div><span>AUG 2019 — JUN 2023</span><h3>Vasavi College of Engineering</h3><p>BE in Computer Science &amp; Engineering</p></div><strong>3.68<small>GPA</small></strong></div></section>
-<section class="closing reveal"><p class="micro">CURRENTLY</p><h2>Looking for teams solving<br><em>difficult, useful problems.</em></h2><p>Open to full-time AI/ML and software engineering opportunities across the United States.</p><div><a class="pill orange" href="mailto:nikshitharapolu@gmail.com">Email me ↗</a><a class="pill" href="https://www.linkedin.com/in/nikshitha-rapolu-18960321a/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="pill" href="https://github.com/nikshitharapolu" target="_blank" rel="noreferrer">GitHub ↗</a></div></section>
+<section class="closing reveal"><p class="micro">CURRENTLY</p><h2>Looking for teams solving<br><em>difficult, useful problems.</em></h2><p>Open to full-time AI/ML and software engineering opportunities across the United States.</p><div><a class="pill orange" href="mailto:nikshitharapolu@gmail.com">Email me ↗</a><a class="pill" href="https://www.linkedin.com/in/nikshitha-rapolu-18960321a/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="pill" href="https://github.com/nikshitharapolu" target="_blank" rel="noreferrer">GitHub ↗</a></div><form class="contact-form" id="contact-form" novalidate><p class="contact-form-title">Or send me a note here</p><label><span>NAME</span><input type="text" name="name" autocomplete="name" placeholder="Your name" required></label><label><span>EMAIL</span><input type="email" name="email" autocomplete="email" placeholder="you@company.com" required></label><label><span>MESSAGE</span><textarea name="message" rows="4" placeholder="What are you building?" required></textarea></label><input type="text" name="botcheck" tabindex="-1" autocomplete="off" class="contact-hp" aria-hidden="true"><button class="pill orange" type="submit">Send message</button><p class="contact-status" id="contact-status" role="status" aria-live="polite"></p></form></section>
 <section class="dx" id="domain" aria-label="If I were a jujutsu sorcerer">
   <svg class="dx-ht" aria-hidden="true"><defs><pattern id="dx-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="rgba(248,243,231,.06)"/></pattern></defs><rect width="100%" height="100%" fill="url(#dx-dots)"/></svg>
   <svg class="dx-flash" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="60" fill="#F8F3E7"/><g fill="none" stroke="#1c211c" stroke-width="1.2" vector-effect="non-scaling-stroke"><polyline points="62,32 54,24 57,16 49,8 51,0"/><polyline points="62,32 71,25 68,15 78,9 80,0"/><polyline points="62,32 70,40 66,48 76,54 74,60"/><polyline points="62,32 53,39 56,47 46,53 48,60"/><polyline points="62,32 45,30 38,36 24,33 12,38 0,36"/><polyline points="62,32 80,34 88,29 100,31"/></g></svg>
@@ -569,5 +392,4 @@
     </div>
   </div>
 </section>
-<section class="receipt-wrap" aria-label="Site colophon"><div class="receipt"><div class="receipt-h"><strong>COLOPHON NO. 01</strong><span>AMHERST, MA</span></div><ul><li><span>BUILT WITH</span><span>HTML, CSS, JS</span></li><li><span>HOSTED ON</span><span>GITHUB PAGES</span></li><li><span>TYPE</span><span>SERIF + MONO</span></li><li><span>MOTION</span><span>REDUCED-MOTION AWARE</span></li><li><span>CAFFEINE</span><span>ENOUGH</span></li></ul><div class="receipt-f"><span>THANK YOU FOR VISITING</span><span class="receipt-st" aria-hidden="true">NR</span></div></div></section>
-</main><footer><span>© <span id="year"></span> Nikshitha Rapolu</span><span>AI/ML · SEARCH · SOFTWARE</span><a href="#top">BACK TO TOP ↑</a></footer><dialog class="cmdk" id="cmdk" aria-label="Command palette"><div class="cmdk-hd"><span aria-hidden="true">&gt;_</span><input id="cmdk-in" type="text" placeholder="Type a command" autocomplete="off" aria-label="Type a command" aria-controls="cmdk-ls"><kbd>ESC</kbd></div><ul class="cmdk-ls" id="cmdk-ls" role="listbox"></ul></dialog><p class="cmdk-toast" id="cmdk-toast" role="status" aria-live="polite"></p><script src="script.js?v=45"></script></body></html>
+</main><footer><span>© <span id="year"></span> Nikshitha Rapolu</span><span>AI/ML · SEARCH · SOFTWARE</span><a href="#top">BACK TO TOP ↑</a></footer><dialog class="cmdk" id="cmdk" aria-label="Command palette"><div class="cmdk-hd"><span aria-hidden="true">&gt;_</span><input id="cmdk-in" type="text" placeholder="Type a command" autocomplete="off" aria-label="Type a command" aria-controls="cmdk-ls"><kbd>ESC</kbd></div><ul class="cmdk-ls" id="cmdk-ls" role="listbox"></ul></dialog><p class="cmdk-toast" id="cmdk-toast" role="status" aria-live="polite"></p><script src="script.js?v=64"></script></body></html>

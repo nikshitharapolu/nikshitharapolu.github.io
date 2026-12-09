@@ -51,29 +51,29 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --night: #1b1715;
-  --night-2: #221c19;
-  --panel: #302d2a;
-  --panel-2: #393531;
-  --paper: #efe9e1;
-  --paper-2: #ddd8d3;
-  --white: #efe9e1;
-  --ink: #1e1b19;
-  --muted: #c6c0ba;
-  --muted-dark: #beb5ad;
-  --cyan: #c9955f;
-  --blue: #cdb89a;
-  --violet: #b9a58a;
-  --orange: #c9955f;
-  --green: #c9955f;
-  --pink: #c9955f;
-  --line-dark: #48423c;
-  --line-light: #59524b;
+  --night: #0f172a;
+  --night-2: #131c30;
+  --panel: #151f34;
+  --panel-2: #1c2944;
+  --paper: #dce4f0;
+  --paper-2: #d6dae0;
+  --white: #dce4f0;
+  --ink: #0f172a;
+  --muted: #8394b0;
+  --muted-dark: #9aa5b5;
+  --cyan: #4b79c9;
+  --blue: #7aa0dc;
+  --violet: #818cf8;
+  --orange: #4b79c9;
+  --green: #4b79c9;
+  --pink: #4b79c9;
+  --line-dark: #37435a;
+  --line-light: #263656;
   --shadow: 0 24px 65px #16131180;
-  --deep-section: #221f1d;
-  --deep-section-2: #272421;
-  --deep-card: #302d2a;
-  --deep-card-2: #393531;
+  --deep-section: #131c30;
+  --deep-section-2: #151f34;
+  --deep-card: #151f34;
+  --deep-card-2: #1c2944;
 }
 
 [data-theme="dark"] body {
@@ -82,7 +82,7 @@ html[data-theme="dark"] {
 }
 
 [data-theme="dark"] :is(.topbar, .topbar.scrolled, footer) {
-  background: #272421;
+  background: #151f34;
   border-color: var(--line-dark);
 }
 
@@ -98,7 +98,7 @@ html[data-theme="dark"] {
 }
 
 [data-theme="dark"] .topbar nav a:is(:hover, .active) {
-  background: #423b35;
+  background: #37435a;
   border-color: var(--line-light);
 }
 
@@ -109,7 +109,7 @@ html[data-theme="dark"] {
 }
 
 [data-theme="dark"] .stack-items img {
-  background: #e8e1d8;
+  background: #e6e9ee;
   border-radius: 5px;
 }
 
@@ -180,7 +180,7 @@ html[data-theme="dark"] {
 
 [data-theme="dark"] :is(.project-number, .project-labels span, .project-labels span:last-child, .project-proof span, .project-card ul, .project-card[data-mark="F1"] .f1-results, .research-paper__aside, .research-tags span, .research-facts div, .signal-feature, .signal-disciplines span, .record-no, .stack-items span, .degree:hover) {
   color: var(--white);
-  background: #413b36;
+  background: #37435a;
   border-color: var(--line-light);
 }
 
@@ -190,7 +190,7 @@ html[data-theme="dark"] {
 
 [data-theme="dark"] :is(.hero-links a, .pill, .project-card .pill) {
   color: var(--white);
-  background: #322d29;
+  background: #2d3748;
   border-color: var(--line-light);
 }
 
@@ -201,7 +201,7 @@ html[data-theme="dark"] {
 }
 
 [data-theme="dark"] .swishy-intro[open] {
-  background: radial-gradient(ellipse at 50% 44%, #39342f, #1e1b19 75%);
+  background: radial-gradient(ellipse at 50% 44%, #233252, #0f172a 75%);
 }
 
 [data-theme="dark"] .intro-typing { color: var(--white); }

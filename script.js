@@ -768,3 +768,260 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (e.key === 'Enter') { e.preventDefault(); run(sel); }
   });
 })();
+
+
+// Inline contact form. Set WEB3FORMS_KEY (free key from web3forms.com) to deliver straight to your inbox;
+// until then the form falls back to opening the visitor's mail app with the message filled in.
+(() => {
+  const WEB3FORMS_KEY = '';
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('contact-status');
+  if (!form) return;
+  const say = (t) => { if (status) status.textContent = t; };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const data = new FormData(form);
+    if (data.get('botcheck')) return;
+    const btn = form.querySelector('button[type="submit"]');
+    const mail = document.querySelector('a[href^="mailto:"]')?.getAttribute('href').replace('mailto:', '').split('?')[0];
+    if (!WEB3FORMS_KEY) {
+      const body = `${data.get('message')}\n\n${data.get('name')} (${data.get('email')})`;
+      window.location.href = `mailto:${mail}?subject=${encodeURIComponent('Message from ' + data.get('name'))}&body=${encodeURIComponent(body)}`;
+      say('Opening your mail app...');
+      return;
+    }
+    btn.disabled = true;
+    say('Sending...');
+    data.append('access_key', WEB3FORMS_KEY);
+    data.append('subject', `Portfolio message from ${data.get('name')}`);
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+      const out = await res.json();
+      if (out.success) { say("Sent! I'll reply soon."); form.reset(); }
+      else say('Something went wrong. Please use the Email me button.');
+    } catch {
+      say('Network error. Please use the Email me button.');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();
+
+
+// Skills deck: gentle 3D tilt and foil shine that follows the pointer
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.tcg-card[data-tilt]').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', `${x * 100}%`);
+      card.style.setProperty('--my', `${y * 100}%`);
+      card.style.transform = `rotateY(${(x - 0.5) * 10}deg) rotateX(${(0.5 - y) * 10}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+})();
+
+
+// Hero topology simulator: tabs swap the trace and pulse down the steps
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const traces = {
+    sec: [
+      ['Fetch & verify SEC filings', 'Python computes the changes from EDGAR data'],
+      ['MCP default-deny gateway', 'Checks requests · human approval for sensitive actions'],
+      ['Grounded report + redacted audit', 'Gemini or Groq drafts from verified figures']
+    ],
+    rag: [
+      ['OpenAlex hybrid retrieval', 'BM25 + MiniLM (0.4 weight · 83.7% Recall@10)'],
+      ['LangGraph relevance gate', 'Rewrites the query at most once'],
+      ['Cited synthesis or abstention', 'Cited excerpts, or abstains when evidence is weak']
+    ]
+  };
+  const tabs = document.querySelectorAll('.sim-tab');
+  const steps = document.querySelectorAll('#topology-body .flow-step');
+  tabs.forEach((tab) => tab.addEventListener('click', () => {
+    tabs.forEach((t) => { t.classList.toggle('is-active', t === tab); t.setAttribute('aria-pressed', String(t === tab)); });
+    (traces[tab.dataset.trace] || traces.sec).forEach(([title, sub], i) => {
+      const t = document.getElementById(`step-${i + 1}-title`);
+      const s = document.getElementById(`step-${i + 1}-sub`);
+      if (t) t.textContent = title;
+      if (s) s.textContent = sub;
+    });
+    steps.forEach((st) => st.classList.remove('is-pulsed'));
+    steps.forEach((st, i) => window.setTimeout(() => st.classList.add('is-pulsed'), reduce ? 0 : i * 160));
+  }));
+})();
+
+// Hero background: constellation of drifting nodes with a cursor field (repels close nodes, links nearby ones)
+(() => {
+  const canvas = document.getElementById('hero-signal-canvas');
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = canvas.getContext('2d');
+  const hero = canvas.parentElement;
+  const mouse = { x: -999, y: -999 };
+  let W = 0, H = 0, running = true, color = '138, 95, 54', frame = 0;
+  const nodes = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), vx: (Math.random() - 0.5) * 0.0008, vy: (Math.random() - 0.5) * 0.0008, ox: 0, oy: 0 }));
+  const resize = () => { W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight; };
+  const readColor = () => {
+    const hex = getComputedStyle(document.documentElement).getPropertyValue('--orange').trim();
+    if (/^#[0-9a-f]{6}$/i.test(hex)) color = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ');
+  };
+  resize(); readColor();
+  window.addEventListener('resize', resize);
+  hero.addEventListener('mousemove', (e) => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  hero.addEventListener('mouseleave', () => { mouse.x = mouse.y = -999; });
+  new IntersectionObserver(([en]) => { running = en.isIntersecting; if (running) requestAnimationFrame(draw); }).observe(hero);
+  function draw(t) {
+    if (!running) return;
+    if (frame++ % 120 === 0) readColor();
+    ctx.clearRect(0, 0, W, H);
+    const pos = nodes.map((n) => {
+      n.x = (n.x + n.vx + 1) % 1; n.y = (n.y + n.vy + 1) % 1;
+      let px = n.x * W + n.ox, py = n.y * H + n.oy;
+      const dx = px - mouse.x, dy = py - mouse.y, dm = Math.hypot(dx, dy);
+      if (dm < 110 && dm > 0.1) { const f = (1 - dm / 110) * 2.2; n.ox += (dx / dm) * f; n.oy += (dy / dm) * f; }
+      n.ox *= 0.94; n.oy *= 0.94;
+      return [px, py, dm];
+    });
+    for (let i = 0; i < pos.length; i++) {
+      const [ax, ay, dm] = pos[i];
+      ctx.fillStyle = `rgba(${color}, 0.55)`;
+      ctx.beginPath(); ctx.arc(ax, ay, 3, 0, Math.PI * 2); ctx.fill();
+      for (let j = i + 1; j < pos.length; j++) {
+        const d = Math.hypot(ax - pos[j][0], ay - pos[j][1]);
+        if (d < 120) { ctx.strokeStyle = `rgba(${color}, ${(1 - d / 120) * 0.28})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(pos[j][0], pos[j][1]); ctx.stroke(); }
+      }
+      if (dm < 170) { ctx.strokeStyle = `rgba(${color}, ${(1 - dm / 170) * 0.6})`; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+    }
+    if (mouse.x > -900) {
+      const pulse = 16 + 6 * Math.sin((t || 0) / 380);
+      ctx.strokeStyle = `rgba(${color}, 0.5)`; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(mouse.x, mouse.y, pulse, 0, Math.PI * 2); ctx.stroke();
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+// Skill matrix: hover, focus or tap a tool to light the projects that used it
+(() => {
+  const nodes = document.querySelectorAll('.proj-node');
+  const how = document.getElementById('shipped-how');
+  const tools = document.querySelectorAll('.m-tool');
+  let pinned = null;
+  const show = (btn) => {
+    const t = (btn.dataset.used || '').split(',');
+    nodes.forEach((n) => n.classList.toggle('is-lit', t.includes(n.dataset.proj)));
+    if (how) how.textContent = btn.dataset.how ? `${btn.textContent.trim()}: ${btn.dataset.how}` : '';
+  };
+  const clear = () => {
+    if (pinned) return show(pinned);
+    nodes.forEach((n) => n.classList.remove('is-lit'));
+    if (how) how.textContent = '';
+  };
+  tools.forEach((btn) => {
+    btn.addEventListener('mouseenter', () => show(btn));
+    btn.addEventListener('focus', () => show(btn));
+    btn.addEventListener('mouseleave', clear);
+    btn.addEventListener('blur', clear);
+    btn.addEventListener('click', () => {
+      tools.forEach((b) => b.classList.remove('is-pinned'));
+      if (pinned === btn) { pinned = null; } else { pinned = btn; btn.classList.add('is-pinned'); }
+      clear();
+      if (pinned) show(pinned);
+    });
+  });
+})();
+
+// Project rail: highlight the project in view and smooth-scroll on click
+(() => {
+  const links = [...document.querySelectorAll('.rail-link')];
+  const cards = [...document.querySelectorAll('.projects-stack .case-row')];
+  if (!links.length || !cards.length) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  links.forEach((l) => l.addEventListener('click', (e) => {
+    const t = document.querySelector(l.getAttribute('href'));
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }));
+  const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) links.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === `#${en.target.id}`));
+  }), { rootMargin: '-25% 0px -55% 0px' });
+  cards.forEach((c) => spy.observe(c));
+})();
+
+// Stack diagram: hovering a layer lights its row, and the other way round
+(() => {
+  const nodes = [...document.querySelectorAll('.viz-node')];
+  const rows = [...document.querySelectorAll('.tier-row')];
+  if (!nodes.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.viz-packet')?.remove();
+  const light = (l) => {
+    nodes.forEach((n) => n.classList.toggle('is-lit', n.dataset.layer === l));
+    rows.forEach((r) => r.classList.toggle('is-lit', r.dataset.layer === l));
+  };
+  light('4');
+  [...nodes, ...rows].forEach((el) => {
+    el.addEventListener('mouseenter', () => light(el.dataset.layer));
+    el.addEventListener('focusin', () => light(el.dataset.layer));
+  });
+})();
+
+// Diagram pulses: drop the moving dots for reduced motion
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.arch-svg .pulse').forEach((p) => p.remove());
+
+/* Benchmark bars fill to their data-width when scrolled into view */
+(() => {
+  const fills = document.querySelectorAll('.bench-fill[data-width]');
+  if (!fills.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    fills.forEach((b) => (b.style.width = b.dataset.width));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.querySelectorAll('.bench-fill[data-width]').forEach((b) => (b.style.width = b.dataset.width));
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.25 });
+  document.querySelectorAll('.benchmark-card').forEach((c) => io.observe(c));
+})();
+
+/* Hero focus card: pillar tabs, auto-cycling until the visitor interacts */
+(() => {
+  const tabs = Array.from(document.querySelectorAll('.focus-tab'));
+  if (!tabs.length) return;
+  const show = (tab) => {
+    tabs.forEach((x) => { const on = x === tab; x.classList.toggle('is-active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    document.querySelectorAll('.focus-panel').forEach((p) => { const on = p.id === tab.dataset.target; p.hidden = !on; p.classList.toggle('is-active', on); });
+  };
+  let timer = null;
+  const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+  tabs.forEach((tab) => tab.addEventListener('click', () => { stop(); show(tab); }));
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let i = 0;
+    timer = setInterval(() => { i = (i + 1) % tabs.length; show(tabs[i]); }, 7000);
+    const card = document.querySelector('.hero-signal');
+    if (card) { card.addEventListener('mouseenter', stop); card.addEventListener('focusin', stop); }
+  }
+})();
+
+/* Hero: gentle card tilt */
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const card = document.querySelector('.hero-signal');
+  if (card && !reduce) {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = 'perspective(900px) rotateY(' + (x * 6) + 'deg) rotateX(' + (-y * 6) + 'deg)';
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  }
+})();
