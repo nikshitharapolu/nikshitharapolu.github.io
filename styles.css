@@ -3660,3 +3660,38 @@ html:root:not([data-theme="dark"]) .wordmark .nr-logo-badge img{width:22px;heigh
 /* Round 147 — LOGO SIZE: change the two width/height values below to resize the navbar logo */
 html[data-theme="dark"]:root .wordmark .nr-logo-badge img{width:22px;height:22px}
 html:root:not([data-theme="dark"]) .wordmark .nr-logo-badge img{width:20px;height:20px}
+
+/* Round 148 — review fixes: hero CTA order, dark-mode project contrast, mobile overflow */
+html:root .hero-links a[href="#projects"]{background:#2563EB;color:#F8FAFC;border:1.5px solid #3B82F6;border-radius:10px;font-weight:700}
+html:root .hero-links a[href="#projects"]:hover{background:#1D4ED8}
+html:root .hero-links a[href^="mailto:"]{background:transparent;color:var(--ink);border:1.5px solid var(--edge);border-radius:10px;font-weight:600}
+html:root .hero-links a[href^="mailto:"]:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+html[data-theme="dark"]:root #projects .metric-pair strong{color:#7DD3FC}
+html[data-theme="dark"]:root #projects .metric-pair span{color:#CBD5E1}
+html[data-theme="dark"]:root #projects .proj-deep-dive li{color:#CBD5E1}
+html[data-theme="dark"]:root #projects .proj-deep-dive summary{color:#93C5FD}
+html[data-theme="dark"]:root #projects .bm-url{color:#A9B8CE}
+html[data-theme="dark"]:root #projects .bm-screen span{color:#93C5FD}
+@media (hover:none),(max-width:700px){html:root #about .tier-chips [data-used-in]::after{display:none}}
+@media (max-width:900px){
+  html:root .tier-chips{flex-wrap:wrap;min-width:0}
+  html:root .bm-screen,html:root .ui-row-split{min-width:0;max-width:100%}
+  html:root .ui-row-split{flex-wrap:wrap}
+  html:root .pc3-col-title{padding:1.1rem}
+  html:root .pc3-col-title .case-links{margin-top:.75rem}
+}
+@media (max-width:900px){
+  html:root .ui-row-split{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html:root .ui-row-split .ui-card{min-width:0;overflow:hidden}
+  html:root .ui-kicker{overflow-wrap:anywhere;white-space:normal}
+  html:root .bm-screen{overflow:hidden}
+}
+html:root .case-files-section,html:root .closing{overflow-x:clip}
+
+/* Round 149 — hero CTA colours per theme */
+html[data-theme="dark"]:root .hero .hero-links a[href="#projects"],html:root:not([data-theme="dark"]) .hero .hero-links a[href="#projects"]{background:#2563EB;color:#F8FAFC;border:1.5px solid #3B82F6}
+html:root .hero .hero-links a[href="#projects"]:hover{background:#1D4ED8}
+html[data-theme="dark"]:root .hero .hero-links a[href^="mailto:"]{background:transparent;color:#E2E8F0;border:1.5px solid #3B4A6B}
+html:root:not([data-theme="dark"]) .hero .hero-links a[href^="mailto:"]{background:transparent;color:#1E293B;border:1.5px solid #CBD5E1}
+html[data-theme="dark"]:root .hero .hero-links a[href^="mailto:"]:hover{background:rgba(226,232,240,.08)}
+html:root:not([data-theme="dark"]) .hero .hero-links a[href^="mailto:"]:hover{background:rgba(30,41,59,.06)}
