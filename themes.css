@@ -201,7 +201,7 @@ html[data-theme="dark"] {
 }
 
 [data-theme="dark"] .swishy-intro[open] {
-  background: radial-gradient(ellipse at 50% 44%, #233252, #0f172a 75%);
+  background: #0F172A;
 }
 
 [data-theme="dark"] .intro-typing { color: var(--white); }

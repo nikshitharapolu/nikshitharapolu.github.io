@@ -595,13 +595,14 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('dx-big').textContent = el.textContent;
     document.getElementById('dx-ln').textContent = el.dataset.line;
     document.getElementById('dx-tg').textContent = el.dataset.tag;
-    stg.dataset.k = k;
-    menu.dataset.k = k;
+    const fx = el.dataset.fx !== undefined ? +el.dataset.fx : k;
+    stg.dataset.k = fx;
+    menu.dataset.k = fx;
     items.forEach((b, j) => { b.tabIndex = j === k ? 0 : -1; });
     stg.classList.remove('go'); void stg.offsetWidth; stg.classList.add('go');
-    dx.classList.remove('hp'); void dx.offsetWidth; if (k === 3 && !reduce) dx.classList.add('hp');
+    dx.classList.remove('hp'); void dx.offsetWidth; if (fx === 3 && !reduce) dx.classList.add('hp');
     stopHP();
-    if (k === 3) { if (reduce) staticHP(); else hpTimer = setTimeout(() => { hpStop = playHP(); }, 500); }
+    if (fx === 3) { if (reduce) staticHP(); else hpTimer = setTimeout(() => { hpStop = playHP(); }, 500); }
     if (withBurst) burst();
   }
   function tick() { if (!paused && !locked && visible) { const n = (idx + 1) % items.length; select(n, n === 0); } }
@@ -685,9 +686,9 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const mailLink = () => document.querySelector('a[href^="mailto:"]');
   const cmds = [
-    ['/projects', 'Jump to projects', go('projects')],
     ['/experience', 'Jump to experience', go('experience')],
-    ['/domain', 'Open the jujutsu menu', go('domain')],
+    ['/projects', 'Jump to projects', go('projects')],
+    ['/offtheclock', '⛩️ Off the Clock (Easter egg)', go('domain')],
     ['/yo', "Replay Luffy's Yo!", () => {
       document.getElementById('top')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
       window.setTimeout(() => document.dispatchEvent(new Event('luffy-yo')), reducedMotion ? 0 : 450);
@@ -936,22 +937,25 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 })();
 
-// Project rail: highlight the project in view and smooth-scroll on click
+// Project rail: scroll-spy highlight and smooth-scroll on click
 (() => {
   const links = [...document.querySelectorAll('.rail-link')];
   const cards = [...document.querySelectorAll('.projects-stack .case-row')];
   if (!links.length || !cards.length) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mark = (id) => links.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === `#${id}`));
   links.forEach((l) => l.addEventListener('click', (e) => {
-    const t = document.querySelector(l.getAttribute('href'));
+    const t = document.getElementById(l.getAttribute('href').slice(1));
     if (!t) return;
     e.preventDefault();
     t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    mark(t.id);
   }));
-  const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (en.isIntersecting) links.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === `#${en.target.id}`));
-  }), { rootMargin: '-25% 0px -55% 0px' });
-  cards.forEach((c) => spy.observe(c));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) mark(en.target.id); }), { rootMargin: '-35% 0px -55% 0px' });
+    cards.forEach((c) => io.observe(c));
+  }
+  mark(cards[0].id);
 })();
 
 // Stack diagram: hovering a layer lights its row, and the other way round
@@ -1024,4 +1028,198 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.quer
     });
     card.addEventListener('mouseleave', () => { card.style.transform = ''; });
   }
+})();
+
+/* Hero command line and 2026 wrapped story (delegated, so it works wherever the markup sits) */
+(() => {
+  let wIdx = 0;
+  const modalEl = () => document.getElementById('wrapped-modal');
+  const setSlide = (idx) => {
+    const modal = modalEl();
+    const card = document.getElementById('wrapped-card');
+    if (!modal || !card) return;
+    const slides = Array.from(modal.querySelectorAll('.wrapped-slide'));
+    const bars = Array.from(modal.querySelectorAll('.w-bar'));
+    const prev = document.getElementById('w-prev');
+    const next = document.getElementById('w-next');
+    if (!slides.length) return;
+    wIdx = Math.max(0, Math.min(idx, slides.length - 1));
+    modal.hidden = false;
+    modal.style.display = 'grid';
+    card.dataset.themeSlide = String(wIdx);
+    slides.forEach((s, i) => { s.hidden = i !== wIdx; s.classList.toggle('is-active', i === wIdx); });
+    bars.forEach((b, i) => b.classList.toggle('is-active', i <= wIdx));
+    if (prev) prev.style.visibility = wIdx === 0 ? 'hidden' : 'visible';
+    if (next) {
+      const last = wIdx === slides.length - 1;
+      next.textContent = last ? '\u21bb Replay' : 'Next \u2192';
+      next.dataset.action = last ? 'replay' : 'next';
+    }
+  };
+  const closeWrapped = () => { const m = modalEl(); if (m) { m.hidden = true; m.style.display = 'none'; } };
+  const advance = () => { const n = document.getElementById('w-next'); setSlide(n && n.dataset.action === 'replay' ? 0 : wIdx + 1); };
+  const runCmd = (raw) => {
+    const cmd = (raw || '').trim().toLowerCase();
+    const out = document.getElementById('cli-output');
+    if (!cmd) return;
+    if (cmd.includes('wrap') || cmd === '2026') { if (out) out.hidden = true; setSlide(0); return; }
+    if (out) { out.hidden = false; out.textContent = 'Unknown command "' + cmd + '". Try typing: wrapped'; }
+  };
+  document.addEventListener('submit', (e) => {
+    if (e.target && e.target.id === 'hero-cli-form') {
+      e.preventDefault();
+      const input = document.getElementById('hero-cli-input');
+      runCmd(input ? input.value : '');
+      if (input) input.value = '';
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest && e.target.closest('[data-open-wrapped]')) { setSlide(0); return; }
+    const chip = e.target.closest && e.target.closest('.cli-chip');
+    if (chip) { runCmd(chip.dataset.cmd); return; }
+    if (e.target.closest('#w-next')) { advance(); return; }
+    if (e.target.closest('#w-prev')) { setSlide(wIdx - 1); return; }
+    if (e.target.closest('#wrapped-close') || e.target.id === 'wrapped-modal') closeWrapped();
+  });
+  document.addEventListener('keydown', (e) => {
+    const m = modalEl();
+    if (!m || m.hidden) return;
+    if (e.key === 'Escape') closeWrapped();
+    if (e.key === 'ArrowRight') advance();
+    if (e.key === 'ArrowLeft' && wIdx > 0) setSlide(wIdx - 1);
+  });
+})();
+
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-copy-email]');if(!b)return;var a=document.querySelector('a[href^="mailto:"]');if(!a)return;var m=a.getAttribute('href').replace('mailto:','').split('?')[0];var done=function(){var t=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=t},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(done,function(){})}else{var x=document.createElement('textarea');x.value=m;document.body.appendChild(x);x.select();try{document.execCommand('copy');done()}catch(_){}document.body.removeChild(x)}});
+
+(function(){var n={4:'L4 // Hybrid BM25 + dense retrieval, LangGraph verification, and MCP tool policies',3:'L3 // PyTorch training, Qwen3 LoRA fine-tuning, and YOLOv5 object detection',2:'L2 // FastAPI services, PySpark indexing, Airflow and Temporal workflows, and Databricks SQL',1:'L1 // Python, TypeScript, Java, PostgreSQL/Oracle, Docker, AWS, and pytest/Selenium CI/CD'};var el=document.getElementById('stack-live-note');if(!el)return;document.querySelectorAll('.tier-row').forEach(function(r){var set=function(){el.textContent=n[r.dataset.layer]||''};r.addEventListener('mouseenter',set);r.addEventListener('click',set);r.addEventListener('focusin',set)})})();
+
+/* Click or any key skips the greeting */
+(() => {
+  const d = document.getElementById('swishy-intro');
+  if (!d) return;
+  const skip = () => { if (d.open) d.close(); };
+  d.addEventListener('click', skip);
+  document.addEventListener('keydown', () => { if (d.open) skip(); });
+})();
+
+
+// Experience rows: cursor-following spotlight
+document.querySelectorAll('.career-item').forEach((row) => {
+  row.addEventListener('mousemove', (e) => {
+    const r = row.getBoundingClientRect();
+    row.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    row.style.setProperty('--my', `${e.clientY - r.top}px`);
+  });
+});
+
+// Experience: scroll-driven beam, plus subtle card tilt
+(() => {
+  const rail = document.querySelector('.career-rail');
+  const beam = rail && rail.querySelector('.exp-scroll-beam');
+  if (beam) {
+    const upd = () => {
+      const r = rail.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, (window.innerHeight * 0.65 - r.top) / r.height));
+      beam.style.height = `calc((100% - 3.6rem) * ${pct.toFixed(3)})`;
+    };
+    window.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.career-item, .education .degree').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      if (window.innerWidth < 860) return;
+      const r = card.getBoundingClientRect();
+      const rx = ((e.clientY - r.top) / r.height - 0.5) * -3;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 3;
+      card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+})();
+
+// Stat roll-ups when numbers scroll into view
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const ok = /^[^\d.-]*\d+(\.\d+)?(%| F1| \/ \d+|% .*)?$/;
+  const els = [...document.querySelectorAll('.etm-metric-pill, .browser-mockup .ui-val, .degree strong')].filter((el) => ok.test(el.textContent.trim()));
+  const run = (el) => {
+    const raw = el.textContent.trim();
+    const m = raw.match(/^([^\d.-]*)(\d+(?:\.\d+)?)(.*)$/);
+    if (!m) return;
+    const target = parseFloat(m[2]), dec = (m[2].split('.')[1] || '').length, t0 = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / 850), e = 1 - Math.pow(1 - t, 3);
+      el.textContent = t < 1 ? `${m[1]}${(target * e).toFixed(dec)}${m[3]}` : raw;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } }), { threshold: 0.6 });
+  els.forEach((el) => io.observe(el));
+})();
+
+// Project screenshots: click to enlarge
+(() => {
+  const els = () => ({ lb: document.getElementById('shot-lightbox'), img: document.getElementById('lb-img') });
+  const close = () => { const { lb } = els(); if (lb) lb.classList.remove('is-open'); };
+  document.addEventListener('click', (e) => {
+    const { lb, img: lbImg } = els();
+    if (!lb || !lbImg) return;
+    if (e.target.closest('#lb-close') || e.target.closest('#shot-lightbox')) { close(); return; }
+    const img = e.target.closest && e.target.closest('.browser-mockup img.feat-shot');
+    if (!img) return;
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || 'Project screenshot';
+    lb.classList.add('is-open');
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+})();
+
+/* Skill chips: "Used in" proof tooltips (only facts from my own projects and S&P role) */
+(() => {
+  const proof = {
+    'BM25 & Hybrid Search': 'Hybrid Search & Secure RAG',
+    'Dense Retrieval': 'Hybrid Search & Secure RAG',
+    'Sentence Transformers': 'Hybrid Search · FocusFeed · MedToolTox',
+    'RAG': 'Hybrid Search & Secure RAG',
+    'LangGraph': 'Hybrid Search & Secure RAG',
+    'MCP': 'CreditDelta MCP Guardian',
+    'Ollama': 'FocusFeed · Hybrid Search',
+    'PyTorch': 'F1 Race Vision',
+    'scikit-learn': 'MedToolTox',
+    'LLMs & LoRA': 'FocusFeed (Qwen3-0.6B LoRA)',
+    'Computer Vision (YOLOv8)': 'F1 Race Vision · Road Failures (YOLOv5)',
+    'FastAPI': 'FocusFeed · Hybrid Search',
+    'React': 'Hybrid Search · S&P Global Ratings',
+    'TS': 'Hybrid Search · S&P Global Ratings',
+    'PySpark': 'Hybrid Search & Secure RAG',
+    'Airflow': 'Hybrid Search & Secure RAG',
+    'Temporal': 'FocusFeed',
+    'Databricks': 'S&P Global Ratings',
+    'Oracle': 'S&P Global Ratings',
+    'Java': 'S&P Global Ratings',
+    'Selenium': 'S&P Global Ratings',
+    'PostgreSQL': 'FocusFeed',
+    'Docker': 'CreditDelta · FocusFeed · Hybrid Search',
+    'AWS': 'Hybrid Search & Secure RAG',
+    'Terraform': 'Hybrid Search & Secure RAG',
+    'Python': 'All projects · S&P Global Ratings'
+  };
+  document.querySelectorAll('#about .tier-chips span').forEach((el) => {
+    const label = el.textContent.trim();
+    if (proof[label]) el.setAttribute('data-used-in', proof[label]);
+  });
+})();
+
+/* Logo: default is the rounded nr (assets/logo-1.png). To use the cube permanently, change the src of #nr-logo-img and #site-icon in index.html to logo-3.png / favicon-3.png. Preview: add ?logo=3 to the URL. */
+(() => {
+  const n = new URLSearchParams(location.search).get('logo');
+  if (!['1', '3'].includes(n)) return;
+  const img = document.getElementById('nr-logo-img');
+  const ico = document.getElementById('site-icon');
+  if (img) img.src = 'assets/logo-' + n + '.png?v=2';
+  if (ico) ico.href = 'assets/favicon-' + n + '.png?v=2';
 })();
