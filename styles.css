@@ -3695,3 +3695,10 @@ html[data-theme="dark"]:root .hero .hero-links a[href^="mailto:"]{background:tra
 html:root:not([data-theme="dark"]) .hero .hero-links a[href^="mailto:"]{background:transparent;color:#1E293B;border:1.5px solid #CBD5E1}
 html[data-theme="dark"]:root .hero .hero-links a[href^="mailto:"]:hover{background:rgba(226,232,240,.08)}
 html:root:not([data-theme="dark"]) .hero .hero-links a[href^="mailto:"]:hover{background:rgba(30,41,59,.06)}
+
+/* Round 150 — hero fills wide screens */
+@media (min-width:1500px){
+  html:root .hero{max-width:1680px;width:calc(100% - 112px);grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4.5rem}
+  html:root .hero h1{font-size:clamp(62px,3.85vw,78px)}
+  html:root .hero .hero-note{font-size:1.2rem;max-width:44rem}
+}
