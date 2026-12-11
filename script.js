@@ -688,7 +688,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const cmds = [
     ['/experience', 'Jump to experience', go('experience')],
     ['/projects', 'Jump to projects', go('projects')],
-    ['/offtheclock', '⛩️ Off the Clock (Easter egg)', go('domain')],
+    ['/offtheclock', '⛩️ Easter egg', go('domain')],
     ['/yo', "Replay Luffy's Yo!", () => {
       document.getElementById('top')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
       window.setTimeout(() => document.dispatchEvent(new Event('luffy-yo')), reducedMotion ? 0 : 450);
