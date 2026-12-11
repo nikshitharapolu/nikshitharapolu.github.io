@@ -3702,3 +3702,24 @@ html:root:not([data-theme="dark"]) .hero .hero-links a[href^="mailto:"]:hover{ba
   html:root .hero h1{font-size:clamp(62px,3.85vw,78px)}
   html:root .hero .hero-note{font-size:1.2rem;max-width:44rem}
 }
+
+/* Round 151 - LIGHT MODE ONLY: light hero diff card + light project photo panels (dark mode untouched) */
+html:root:not([data-theme="dark"]) .hero-signal.dev-terminal-card{background:#fff;border:1px solid #D5DFEE;box-shadow:0 18px 40px rgba(30,58,138,.10)}
+html:root:not([data-theme="dark"]) .dev-term-bar{background:#F1F5FB;border-bottom:1px solid #E1E8F3}
+html:root:not([data-theme="dark"]) .term-filename{color:#64748B}
+html:root:not([data-theme="dark"]) .dev-term-bar .term-kbd{background:#fff;border-color:#D5DFEE;color:#334155}
+html:root:not([data-theme="dark"]) .diff-code{color:#334155}
+html:root:not([data-theme="dark"]) .diff-code .k{color:#2563EB}
+html:root:not([data-theme="dark"]) .diff-code .fn{color:#0369A1}
+html:root:not([data-theme="dark"]) .diff-code .cmt{color:#94A3B8}
+html:root:not([data-theme="dark"]) .diff-line.diff-del{color:#B91C1C;background:#FEEDED;border-left-color:#F87171}
+html:root:not([data-theme="dark"]) .diff-line.diff-add{color:#047857;background:#E5F7EE;border-left-color:#34D399}
+
+/* Round 152 - LIGHT MODE ONLY: white title panel, photo fades in from the bottom (option C) */
+html:root:not([data-theme="dark"]) .proj-card-3col .pc3-col-title{background-color:#fff;border:1px solid #D5E1F5}
+html:root:not([data-theme="dark"]) .proj-card-3col .pc3-col-title::before,
+html:root:not([data-theme="dark"]) .proj-card-3col:hover .pc3-col-title::before{opacity:1;filter:saturate(1.05);top:34%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 38%);mask-image:linear-gradient(180deg,transparent 0,#000 38%)}
+html:root:not([data-theme="dark"]) .proj-card-3col .pc3-col-title::after{background:none}
+html:root:not([data-theme="dark"]) .pc3-col-title h3{color:#0F172A;text-shadow:none}
+html:root:not([data-theme="dark"]) .pc3-col-title .case-meta span:not(.status-tag){color:#1D4ED8;text-shadow:none}
+html:root:not([data-theme="dark"]) .pc3-col-title .btn-secondary{background:rgba(255,255,255,.95);color:#0F172A;border-color:#B9CBE8}
