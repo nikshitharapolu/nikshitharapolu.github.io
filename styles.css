@@ -3726,3 +3726,6 @@ html:root:not([data-theme="dark"]) .pc3-col-title .btn-secondary{background:rgba
 
 /* Round 153 - no focus outline box on the greeting intro dialog */
 .swishy-intro,.swishy-intro:focus,.swishy-intro:focus-visible,.swishy-intro *:focus,.swishy-intro *:focus-visible,#swishy-stage,#swishy-stage:focus-visible{outline:none!important;box-shadow:none}
+
+/* Round 154 - the intro <dialog> had a default 1px border that showed as an outline box */
+.swishy-intro,.swishy-intro[open],.swishy-intro.is-leaving{border:0!important;outline:0!important;box-shadow:none!important}
