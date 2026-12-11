@@ -3723,3 +3723,6 @@ html:root:not([data-theme="dark"]) .proj-card-3col .pc3-col-title::after{backgro
 html:root:not([data-theme="dark"]) .pc3-col-title h3{color:#0F172A;text-shadow:none}
 html:root:not([data-theme="dark"]) .pc3-col-title .case-meta span:not(.status-tag){color:#1D4ED8;text-shadow:none}
 html:root:not([data-theme="dark"]) .pc3-col-title .btn-secondary{background:rgba(255,255,255,.95);color:#0F172A;border-color:#B9CBE8}
+
+/* Round 153 - no focus outline box on the greeting intro dialog */
+.swishy-intro,.swishy-intro:focus,.swishy-intro:focus-visible,.swishy-intro *:focus,.swishy-intro *:focus-visible,#swishy-stage,#swishy-stage:focus-visible{outline:none!important;box-shadow:none}
